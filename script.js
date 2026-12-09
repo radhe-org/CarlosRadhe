@@ -31,13 +31,27 @@
     "surtido": SURTIDO.bg
   };
 
+  // Quita los caracteres que permiten inyectar HTML o romper atributos
+  function limpiarTexto(valor) {
+    return String(valor ?? "").replace(/[<>"'`]/g, "").trim();
+  }
+
+  // Solo acepta fotos locales dentro de img/ (nada de enlaces externos)
+  function limpiarFoto(valor) {
+    const ruta = String(valor ?? "").trim();
+    const valida = /^img\/[\w\-./ ]+\.(webp|png|jpe?g)$/i.test(ruta) && !ruta.includes("..");
+    return valida ? ruta : "";
+  }
+
+
+
 
   function parseColoresCSV(rawColores) {
     if (!rawColores || !rawColores.trim()) return [];
 
     return rawColores
         .split(",")
-        .map(c => c.trim())
+        .map(c => limpiarTexto(c))
         .filter(Boolean)
         .map(nombre => {
             const key = nombre.toLowerCase();
@@ -68,8 +82,8 @@
             .filter(fila => fila && isActivo(fila.activo))
             .map(fila => {
 
-                const sku = String(fila.sku || "").trim();
-                const nombre = String(fila.nombre || "").trim();
+                const sku = limpiarTexto(fila.sku);
+                const nombre = limpiarTexto(fila.nombre);
 
                 // No cargar productos sin identificador o nombre
                 if (!sku || !nombre) {
@@ -81,12 +95,11 @@
                     id: sku,
                     sku: sku,
 
-                    cat: String(fila.categoria || "").trim(),
+                    cat: limpiarTexto(fila.categoria),
                     nombre: nombre,
-                    spec: String(fila.spec || "").trim(),
-                    desc: String(fila.descripcion || "").trim(),
-
-                    img: String(fila.foto || "").trim(),
+                    spec: limpiarTexto(fila.spec),
+                    desc: limpiarTexto(fila.descripcion),
+                    img: limpiarFoto(fila.foto),
 
                     colores: parseColoresCSV(fila.colores),
 
@@ -232,7 +245,10 @@ function parseCSV(csvText) {
 
 async function cargarCSV(url) {
     try {
-        const respuesta = await fetch(url);
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 20000); // 20 s máx.
+        const respuesta = await fetch(url, { signal: controller.signal })
+            .finally(() => clearTimeout(timer));
 
         if (!respuesta.ok) {
             throw new Error(
@@ -255,127 +271,15 @@ async function cargarCSV(url) {
 }
   
 
-    /* ================= CATÁLOGO DE MUESTRA (12 MODELOS) ================= */
-    let PRODUCTOS = [
-      {
-        id: 1, cat: "Termos", nombre: "Termo Acero Clásico 1 Litro", spec: "1 LITRO",
-        desc: "Doble pared de acero inoxidable con tapón cebador. Colores disponibles para elegir o surtido.", img: "",
-        colores: [
-          { nombre: "Negro", bg: "#1E293B" },
-          { nombre: "Verde", bg: "#305120" },
-          { nombre: "Azul", bg: "#1D4ED8" },
-          { nombre: "Blanco", bg: "#F8FAFC" },
-          SURTIDO
-        ]
-      },
-      {
-        id: 2, cat: "Termos", nombre: "Termo Bala Acero 500 ml", spec: "500 ML",
-        desc: "Compacto para mochila o oficina. Tapa a rosca que sirve de vaso.", img: "",
-        colores: [
-          { nombre: "Acero", bg: "#94A3B8" },
-          { nombre: "Negro", bg: "#1E293B" },
-          { nombre: "Rojo", bg: "#DC2626" },
-          SURTIDO
-        ]
-      },
-      {
-        id: 3, cat: "Termos", nombre: "Termo Manija Plegable 1.2 L", spec: "1.2 LITROS",
-        desc: "Cuerpo resistente con pico vertedor para mate.", img: "",
-        colores: [
-          { nombre: "Verde Militar", bg: "#3F6212" },
-          { nombre: "Negro", bg: "#1E293B" },
-          { nombre: "Bordo", bg: "#881337" },
-          SURTIDO
-        ]
-      },
-      {
-        id: 4, cat: "Termos", nombre: "Termo Plástico Ampolla Vidrio", spec: "1 LITRO",
-        desc: "Liviano, excelente retención térmica para uso diario en casa.", img: "",
-        colores: [
-          { nombre: "Azul", bg: "#2563EB" },
-          { nombre: "Rojo", bg: "#EF4444" },
-          { nombre: "Verde Lima", bg: "#84CC16" },
-          SURTIDO
-        ]
-      },
-      {
-        id: 5, cat: "Mates", nombre: "Mate Uruguayo Económico", spec: "CLÁSICO",
-        desc: "Formato tradicional de uso diario, fácil de limpiar.", img: "",
-        colores: [
-          { nombre: "Negro", bg: "#1E293B" },
-          { nombre: "Marrón", bg: "#78350F" },
-          { nombre: "Bordo", bg: "#881337" },
-          SURTIDO
-        ]
-      },
-      {
-        id: 6, cat: "Mates", nombre: "Mate Térmico Acero 240 ml", spec: "ACERO",
-        desc: "No quema la mano y mantiene la temperatura de la yerba.", img: "",
-        colores: [
-          { nombre: "Negro", bg: "#1E293B" },
-          { nombre: "Blanco", bg: "#F8FAFC" },
-          { nombre: "Verde", bg: "#305120" },
-          { nombre: "Rosa", bg: "#EC4899" },
-          SURTIDO
-        ]
-      },
-      {
-        id: 7, cat: "Mates", nombre: "Mate Polímero Antivuelco", spec: "COLORES",
-        desc: "Irrompible, ideal para auto, playa o facultad. Incluye bombilla básica.", img: "",
-        colores: [
-          { nombre: "Naranja", bg: "#e0660c" },
-          { nombre: "Verde Lima", bg: "#9ed949" },
-          { nombre: "Negro", bg: "#1E293B" },
-          { nombre: "Celeste", bg: "#38BDF8" },
-          SURTIDO
-        ]
-      },
-      {
-        id: 8, cat: "Botellas", nombre: "Botella Deportiva Acero 750 ml", spec: "750 ML",
-        desc: "Conserva agua fría por horas. Tapa hermética con argolla.", img: "",
-        colores: [
-          { nombre: "Negro", bg: "#1E293B" },
-          { nombre: "Azul", bg: "#1D4ED8" },
-          { nombre: "Verde", bg: "#16A34A" },
-          { nombre: "Rosa", bg: "#F472B6" },
-          SURTIDO
-        ]
-      },
-      {
-        id: 9, cat: "Botellas", nombre: "Botella Motivacional 1 Litro", spec: "PLÁSTICO",
-        desc: "Libre de BPA, con pico rebatible y marcas de hidratación.", img: "",
-        colores: [
-          { nombre: "Degradé Rosa", bg: "linear-gradient(135deg, #F472B6, #38BDF8)" },
-          { nombre: "Negro Humo", bg: "#334155" },
-          { nombre: "Verde Agua", bg: "#2DD4BF" },
-          SURTIDO
-        ]
-      },
-      {
-        id: 10, cat: "Botellas", nombre: "Botella Térmica Kids 500 ml", spec: "500 ML",
-        desc: "Diseño liviano con sorbito de silicona y correa.", img: "",
-        colores: [
-          { nombre: "Celeste", bg: "#38BDF8" },
-          { nombre: "Rosa", bg: "#F472B6" },
-          { nombre: "Verde Lima", bg: "#9ed949" },
-          SURTIDO
-        ]
-      },
-      {
-        id: 11, cat: "Calderas", nombre: "Cafetera Moka Italiana 6 Tazas", spec: "ALUMINIO",
-        desc: "Clásica cafetera express para hornalla a gas o eléctrica.", img: ""
-      },
-      {
-        id: 12, cat: "Calderas", nombre: "Prensa Francesa Vidrio 600 ml", spec: "600 ML",
-        desc: "Jarra de vidrio borosilicato con émbolo de acero inoxidable.", img: ""
-      }
-    ];
+    /* ================= CATÁLOGO (se carga desde Google Sheets) ================= */
+    let PRODUCTOS = [];
 
     const state = {
       filter: "Todos",
       cart: {},          // Clave: "id::color" o "id" si no tiene colores
       selectedColor: {}, // Clave: id -> nombre de color activo en la tarjeta/ficha
-      payment: "transferencia"
+      payment: "transferencia",
+      catalogo: "cargando" 
     };
 
     const $ = (sel) => document.querySelector(sel);
@@ -425,8 +329,35 @@ async function cargarCSV(url) {
         }
     }
 
+        function catalogMessageHTML() {
+      if (state.catalogo === "cargando") {
+        return `<div class="catalog-message" role="status"><p>Cargando catálogo…</p></div>`;
+      }
+
+      const texto = "Hola Un Sapito! No pude ver el catálogo en la web. ¿Me ayudás con mi pedido?";
+      const wa = `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(texto)}`;
+
+      return `
+        <div class="catalog-message catalog-message--error" role="alert">
+          <h3>Catálogo no disponible por el momento</h3>
+          <p>No pudimos cargar los productos. Probá de nuevo en unos minutos o escribinos por WhatsApp y te ayudamos con tu pedido.</p>
+          <div class="catalog-message-actions">
+            <button type="button" class="btn-secondary" id="btnRetryCatalog">Reintentar</button>
+            <a class="btn-primary-wa" href="${wa}" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
+          </div>
+        </div>
+      `;
+    }
+
     function renderCatalog() {
       const grid = $("#catalogGrid");
+      // Mientras carga o si falló, se muestra un mensaje (nunca productos de prueba)
+      $("#filters").style.display = state.catalogo === "listo" ? "" : "none";
+
+      if (state.catalogo !== "listo") {
+        grid.innerHTML = catalogMessageHTML();
+        return;
+      }
 
       const items = state.filter === "Todos"
         ? PRODUCTOS
@@ -830,8 +761,10 @@ async function cargarCSV(url) {
         openProductModal(id);
       } else if (e.target.closest("[data-open-conditions]") || e.target.id === "btnOpenConditions") {
         openModal("#modalConditions");
+
+      } else if (e.target.id === "btnRetryCatalog") {
+        iniciarCatalogo();
       } else if (e.target.id === "btnOpenSummary") {
-        renderSummaryModal();
         openModal("#modalSummary");
       } else if (e.target.id === "btnSendWA") {
         sendWhatsApp();
@@ -873,7 +806,9 @@ async function cargarCSV(url) {
 
     document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
-    async function iniciarCatalogo() {
+        async function iniciarCatalogo() {
+          state.catalogo = "cargando";
+          renderCatalog();
 
           try {
               const filas = await cargarCSV(URL_CATALOGO);
@@ -885,13 +820,14 @@ async function cargarCSV(url) {
               }
 
               PRODUCTOS = productosWeb;
-
-              console.log("Catálogo actualizado:", PRODUCTOS);
+              state.catalogo = "listo";
 
           } catch (error) {
 
-              console.error("Se utilizará el catálogo de muestra:", error);
+              console.error("Catálogo no disponible:", error);
 
+              PRODUCTOS = [];
+              state.catalogo = "error";
           }
 
           initHeroText();
