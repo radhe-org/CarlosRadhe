@@ -741,6 +741,8 @@ async function cargarCSV(url) {
         const id = btn.dataset.selectColor;
         state.selectedColor[id] = btn.dataset.color;
         renderCatalog();
+        updateCartBar();
+        renderSummaryModal();
       } else if (e.target.matches("[data-add]")) {
         const id = e.target.dataset.add;
         const p = PRODUCTOS.find(x => String(x.id) ===String(id));
@@ -766,6 +768,7 @@ async function cargarCSV(url) {
       } else if (e.target.id === "btnRetryCatalog") {
         iniciarCatalogo();
       } else if (e.target.id === "btnOpenSummary") {
+        renderSummaryModal();
         openModal("#modalSummary");
       } else if (e.target.id === "btnSendWA") {
         sendWhatsApp();
