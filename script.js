@@ -381,10 +381,11 @@ async function cargarCSV(url) {
         const media = `
           <img
               src="${p.img || 'img/logo_un_sapito.svg'}"
-              alt="${p.nombre}"
+              alt="${p.nombre} ${p.spec} de la categoría ${p.cat} en Un Sapito Uruguay"
               loading="lazy"
               onerror="this.onerror=null; this.src='img/logo_un_sapito.svg'; this.classList.add('logo-fallback');"
-          />
+              decoding="async"
+              />
       `;
 
         const colorBlock = (p.colores && p.colores.length > 0)
@@ -416,7 +417,7 @@ async function cargarCSV(url) {
           : "";
 
         return `
-          <article class="product-card reveal visible">
+          <article class="product-card reveal visible" aria-label="${p.nombre}">
             <div class="product-media" data-detail="${p.id}">
               ${media}
               <span class="tag-spec">${p.spec}</span>
@@ -838,7 +839,7 @@ async function cargarCSV(url) {
       iniciarCatalogo();
       /* ================= BOTÓN DE ARREPENTIMIENTO → CORREO ================= */
       const ARREPENTIMIENTO = {
-        EMAIL: "info@unsapito.com",   // correo que recibe las solicitudes
+        EMAIL: "unsapito.uy@gmail.com",   // correo que recibe las solicitudes
         WEB3FORMS_KEY: ""             // access key de web3forms.com (vacía = se abre el correo del cliente)
       };
 

@@ -41,7 +41,7 @@
         "@type": "Store",
         "@id": "https://www.unsapito.uy/#store",
         "name": "Un Sapito",
-        "legalName": "Un Sapito SRL",
+        "legalName": "Radhe SRL",
         "url": "https://www.unsapito.uy/",
         "logo": "https://www.unsapito.uy/img/logo_un_sapito.png",
         "image": "https://www.unsapito.uy/img/logo_un_sapito.png",
@@ -52,7 +52,7 @@
         "paymentAccepted": "Transferencia bancaria, Mercado Pago, Tarjeta, Efectivo",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Juan José de Amézaga 1787",
+          "streetAddress": "Libres 1478",
           "addressLocality": "Montevideo",
           "addressRegion": "Montevideo",
           "addressCountry": "UY"
@@ -135,9 +135,7 @@
         Cómo comprar
       </button>
 
-        <button class="btn-outline" id="btnOpenWithdrawal">
-            Botón de arrepentimiento
-          </button>
+        
         </div>
     </div>
  
@@ -145,10 +143,13 @@
   <main class="container">
     <section class="hero reveal">
       <div class="hero-badge">OFERTA DIRECTA · SIN INTERMEDIARIOS</div>
-      <h1>Elegí tus modelos y colores, y confirmamos stock al instante por WhatsApp</h1>
-      <p>
-        Sumá unidades combinando modelos y colores para activar el descuento mayorista automático y aprovechá un descuento extra pagando por transferencia.
-      </p>
+      <h1>Termos, Mates, botellas y calderas en Uruguay</h1>
+     <p>
+          Descubrí nuestro catálogo de termos, mates, botellas térmicas y calderas.
+          Combiná modelos y colores, aprovechá el 20% de descuento mayorista
+          desde 12 unidades surtidas y obtené un 5% adicional pagando por transferencia.
+          Consultá disponibilidad y confirmá tu pedido por WhatsApp.
+        </p>
       <div class="rules-grid">
       
         <div class="rule-card highlight" data-open-conditions>
@@ -163,6 +164,16 @@
         </div>
       </div>
     </section>
+
+  <section class="catalog-intro reveal" aria-labelledby="catalogTitle">
+  <h2 id="catalogTitle">Nuestro catálogo de termos, mates y accesorios</h2>
+  <p>
+    Explorá nuestra selección de termos, mates, botellas térmicas,
+    calderas y cafeteras. Elegí tus modelos y colores y armá tu pedido
+    con opciones de compra minorista y mayorista.
+  </p>
+</section>
+<br>
     <div class="filters reveal" id="filters">
       <button class="filter-btn active" data-cat="Todos">Todos</button>
       <button class="filter-btn" data-cat="Termos">Termos</button>
@@ -173,6 +184,8 @@
     <section class="catalog-grid" id="catalogGrid" aria-label="Catálogo de productos"></section>
     <section class="info-section reveal">
       <h2>Preguntas frecuentes</h2>
+      <div class="faq">
+      
       <div class="faq-grid">
         <div class="faq-item">
           <h3>¿Cómo funciona la compra?</h3>
@@ -186,6 +199,7 @@
           <h3>¿Qué medios de pago aceptan?</h3>
           <p>Aceptamos transferencia bancaria (con un 5% de descuento adicional), Mercado Pago / tarjeta y efectivo al retirar. Los descuentos se aplican de forma consecutiva.</p>
         </div>
+      </div>
       </div>
     </section>
   </main>
@@ -242,17 +256,25 @@
 
       <div class="withdrawal-legal-box">
         <p>
-          <strong>Plazo legal de arrepentimiento: 10 días corridos.</strong> Régimen aplicable desde el 1.º de enero de 2027. De acuerdo con el artículo 16 de la Ley N.º 17.250, en la redacción del artículo 108 de la Ley N.º 20.531, el consumidor dispone de 10 días corridos para ejercer su derecho de arrepentimiento en las contrataciones comprendidas realizadas fuera del local empresarial o por medios a distancia, sin necesidad de justificar su decisión.
+          <strong>Plazo legal de arrepentimiento: 10 días corridos.</strong>
+         <p>
+    De acuerdo con el artículo 16 de la Ley N.º 17.250, en la redacción del artículo 108 de la Ley N.º 20.531, el consumidor dispone de 10 días corridos para ejercer su derecho de arrepentimiento en las contrataciones comprendidas realizadas fuera del local empresarial o por medios a distancia, sin necesidad de justificar su decisión.
+  </p>
+  </p>
+        <p><strong>Condiciones para la devolución:</strong>
+        <ul>
+          <li>El producto debe devolverse sin uso y en el mismo estado en que fue recibido .</li>
+          <li> El costo de envío de devolución corre por cuenta del comprador.</li>
+          <li>Excepciones: No aplica a productos confeccionados a medida, personalizados, perecederos ni bienes de higiene/salud abiertos.</li>
         </p>
-        <p>
-          El plazo se cuenta desde la formalización del contrato, la entrega del producto o el inicio de la prestación del servicio, a elección del consumidor.
-        </p>
-        <p>
-          La voluntad de arrepentirse debe comunicarse por un medio que permita dejar constancia. Puede utilizar el enlace «Botón de arrepentimiento» disponible en este sitio o contactar al comercio. La comunicación puede realizarse aun cuando exista una controversia sobre la procedencia, que será evaluada por el proveedor.
-        </p>
-        <p>
-          El comercio debe informar este derecho por escrito en forma clara, comprensible y precisa. Si omite informar y documentar el derecho, el plazo legal no limita su ejercicio en los términos previstos por la ley.
-        </p>
+      <p>
+        <Strong>Procedimiento de devolución:</Strong>
+        <ul>
+          <li>Completá el formulario de solicitud de arrepentimiento.</li>
+          <li>Enviá el producto a la dirección que te indiquemos.</li>
+          <li>Una vez recibido y verificado el estado del producto, se procesará la devolución del dinero según el método de pago original.</li>
+        </ul>
+      </p>
       </div>
 
       <div class="modal-header" style="margin-top: 4px;">
@@ -341,9 +363,10 @@
 
     <section class="footer-column">
       <h2>Información del comercio</h2>
-      <p><strong>Razón social:</strong> <span class="demo-value">Un sapito  SRL</span></p>
+      <p><strong>Nombre comercial:</strong> <span class="demo-value">Un Sapito</span></p>
+      <p><strong>Razón social:</strong> <span class="demo-value">Radhe SRL </span></p>
       <p><strong>RUT:</strong> <span class="demo-value">216934820014</span></p>
-      <p><strong>Dirección:</strong> Juan José de Amézaga 1787, entre Justicia y Arenal Grande, Montevideo, Uruguay.</p>
+      <p><strong>Dirección:</strong> Libres 1478, Montevideo, Uruguay.</p>
       <p><strong>Horario:</strong> <span class="demo-value"> <br> Lunes a viernes de 08:30 a 17:30 <br> sábados de 09:00 a 13:00</span></p>
     </section>
 
@@ -361,9 +384,13 @@
       <button type="button" data-footer-open="about">Sobre nosotros</button>
       <button type="button" data-footer-open="terms">Términos y condiciones</button>
       <button type="button" data-footer-open="privacy">Política de privacidad</button>
+      
       <button type="button" data-cookie-settings>
       Configurar cookies
     </button>
+    <button  type="button" class="btn-arrepentimiento" id="btnOpenWithdrawal">
+            Botón de arrepentimiento
+          </button>
     </nav>
 
   </div>
@@ -433,13 +460,14 @@
   </p>
 
   <ul>
-    <li><strong>Nombre comercial:</strong> Un Sapito.</li>
-    <li><strong>Razón social:</strong> Un sapito SRL.</li>
-    <li><strong>RUT:</strong>216934820014</li>
-    <li><strong>Domicilio:</strong> Juan José de Amézaga 1787, entre Justicia y Arenal Grande, Montevideo, Uruguay.</li>
-    <li><strong>Correo de privacidad:</strong> unsapito.uy@gmail.com.</li>
-    <li><strong>Teléfono:</strong> 22095410.</li>
+    <li style="list-style: none;"><strong>Nombre comercial:</strong> Un Sapito.</li>
+    <li style="list-style: none;"><strong>Razón social:</strong> Radhe SRL.</li>
+    <li style="list-style: none;"><strong>RUT:</strong>216934820014</li>
+    <li style="list-style: none;"><strong>Domicilio:</strong> Libres 1478, Montevideo, Uruguay.</li>
+    <li style="list-style: none;"><strong>Correo de privacidad:</strong> unsapito.uy@gmail.com.</li>
+    <li style="list-style: none;"><strong>Teléfono:</strong> 22095410.</li>
   </ul>
+  <br>
 
   <h3>2. Datos que podemos tratar</h3>
 
