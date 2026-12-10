@@ -8,14 +8,91 @@
 
   <meta name="description" content="Termos, mates y botellas en Montevideo. 20% OFF por mayor desde 12 unidades surtidas y 5% extra por transferencia. Envíos a todo el país." />
   <meta property="og:image" content="https://carlosradhe.github.io/CarlosRadhe/img/logo_un_sapito.svg" />
-  <link rel="icon" type="image/svg+xml" href="img/logo_un_sapito.png" />
+  <link rel="icon" type="image/svg+xml+png" href="img/logo_un_sapito.png" />
   <link rel="canonical" href="https://www.unsapito.uy/" />
   <meta property="og:title" content="Un Sapito | Termos, Mates y Accesorios" />
-  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale" content="es_UY" />
   <meta property="og:url" content="https://www.unsapito.uy/" />
   <meta property="og:description" content="Elegí tus productos, armá tu pedido surtido y aprovechá nuestros descuentos mayoristas. Consultá disponibilidad por WhatsApp." />
 
   <meta property="og:type" content="website" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Store",
+        "@id": "https://www.unsapito.uy/#store",
+        "name": "Un Sapito",
+        "legalName": "Un Sapito SRL",
+        "url": "https://www.unsapito.uy/",
+        "logo": "https://www.unsapito.uy/img/logo_un_sapito.png",
+        "image": "https://www.unsapito.uy/img/logo_un_sapito.png",
+        "telephone": "+59822095410",
+        "email": "unsapito.uy@gmail.com",
+        "priceRange": "$$",
+        "currenciesAccepted": "UYU",
+        "paymentAccepted": "Transferencia bancaria, Mercado Pago, Tarjeta, Efectivo",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Juan José de Amézaga 1787",
+          "addressLocality": "Montevideo",
+          "addressRegion": "Montevideo",
+          "addressCountry": "UY"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Uruguay"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "08:30",
+            "closes": "17:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "09:00",
+            "closes": "13:00"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.unsapito.uy/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Cómo funciona la compra?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Elegís el color de cada producto, sumás las unidades con el botón + y tocás Ver pedido y pagar para confirmar disponibilidad y coordinar el pago por WhatsApp."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿El pedido mayorista puede ser surtido?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Podés combinar distintos productos y colores. Al alcanzar las 12 unidades surtidas se aplica automáticamente el 20% de descuento mayorista."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué medios de pago aceptan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Aceptamos transferencia bancaria con 5% de descuento adicional, Mercado Pago o tarjeta y efectivo al retirar."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
@@ -127,7 +204,7 @@
       </div>
       <p style="margin-bottom:10px; font-size:0.92rem;">
         <strong>1. Precios y moneda:</strong> Los precios publicados se expresan en pesos uruguayos (UYU) e incluyen el IVA. Los precios y promociones aplicables serán los informados al momento de confirmar el pedido.<br><br>
-        <strong>2. Mayorista automático:</strong> Desde el mínimo de unidades (pueden ser modelos y colores surtidos) se aplica el descuento fijo sobre el total.<br><br>
+        <strong>2. Precio mayorista automático:</strong> Desde el mínimo de unidades (pueden ser modelos y colores surtidos) se aplica el descuento fijo sobre el total.<br><br>
         <strong>3. Transferencia (-5% EXTRA):</strong> Se aplica sobre el subtotal (incluso sobre el precio mayorista) una vez que confirmamos stock de colores por WhatsApp.<br><br>
         <strong>4. Envíos y retiros:</strong> Retiro en Montevideo o envíos por agencia a todo el país (costo de envío a cargo del comprador al recibir).
       </p>
@@ -258,7 +335,7 @@
       <h2>Contacto</h2>
       <p><strong>Teléfono:</strong> <a href="tel:+59822095410">22095410</a></p>
       <p><strong>WhatsApp:</strong> <a href="https://wa.me/59899518768" target="_blank" rel="noopener noreferrer">099518768</a></p>
-      <p><strong>Correo:</strong> <a href="mailto:info@unsapito.com">info@unsapito.com</a></p>
+      <p><strong>Correo:</strong> <a href="mailto:unsapito.uy@gmail.com">unsapito.uy@gmail.com</a></p>
 
       
     </section>
@@ -308,7 +385,7 @@
       <p>La disponibilidad de modelos, colores y cantidades debe confirmarse con Un Sapito por WhatsApp antes de realizar el pago. El envío del pedido desde esta página no implica por sí solo la confirmación de stock.</p>
 
       <p><strong>3. Envíos y retiros</strong></p>
-      <p>Se coordinan envíos a través de agencias de transporte al interior del país.Tambien tenemos envios por cadeteria dentro de Montevideo. Retiros en el local en los horarios de atención. El costo del envío corre por cuenta del comprador y se abona según las condiciones de la agencia. El costo y plazo estimado se informarán antes de confirmar el despacho.</p>
+      <p>Se coordinan envíos a través de agencias de transporte al interior del país. Tambien tenemos envios por cadeteria dentro de Montevideo. Retiros en el local en los horarios de atención. El costo del envío corre por cuenta del comprador y se abona según las condiciones de la agencia. El costo y plazo estimado se informarán antes de confirmar el despacho.</p>
 
       <p><strong>4. Pagos y promociones</strong></p>
       <p>Los medios de pago, descuentos mayoristas y beneficios por transferencia serán los que estén informados y vigentes al momento de confirmar la compra.</p>
@@ -344,7 +421,7 @@
     <li><strong>Razón social:</strong> Un sapito SRL.</li>
     <li><strong>RUT:</strong>216934820014</li>
     <li><strong>Domicilio:</strong> Juan José de Amézaga 1787, entre Justicia y Arenal Grande, Montevideo, Uruguay.</li>
-    <li><strong>Correo de privacidad:</strong> info@unsapito.com.</li>
+    <li><strong>Correo de privacidad:</strong> unsapito.uy@gmail.com.</li>
     <li><strong>Teléfono:</strong> 22095410.</li>
   </ul>
 
@@ -445,7 +522,7 @@
 
   <p>
     Para hacerlo, podés escribir a
-    <a href="mailto:info@unsapito.com">info@unsapito.com</a>,
+    <a href="mailto:unsapito.uy@gmail.com">unsapito.uy@gmail.com</a>,
     indicando tu solicitud y los datos necesarios para identificarla.
   </p>
 
