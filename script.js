@@ -44,6 +44,50 @@
   }
 
 
+  
+function renderCategoryFilters() {
+    const filters = $("#filters");
+    if (!filters) return;
+
+    // Obtener categorías únicas desde los productos activos
+    const categorias = [
+        ...new Set(
+            PRODUCTOS
+                .map(p => String(p.cat || "").trim())
+                .filter(Boolean)
+        )
+    ];
+
+    // Si la categoría seleccionada ya no existe, volver a Todos
+    if (
+        state.filter !== "Todos" &&
+        !categorias.includes(state.filter)
+    ) {
+        state.filter = "Todos";
+    }
+
+    // Crear botones
+    const fragment = document.createDocumentFragment();
+
+    const opciones = ["Todos", ...categorias];
+
+    opciones.forEach(categoria => {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "filter-btn";
+        button.dataset.cat = categoria;
+        button.textContent = categoria;
+
+        if (state.filter === categoria) {
+            button.classList.add("active");
+        }
+
+        fragment.appendChild(button);
+    });
+
+    filters.replaceChildren(fragment);
+}
 
 
   function parseColoresCSV(rawColores) {
@@ -832,8 +876,9 @@ async function cargarCSV(url) {
 
               PRODUCTOS = [];
               state.catalogo = "error";
+              
           }
-
+          renderCategoryFilters();
           initHeroText();
           renderCatalog();
           updateCartBar();
