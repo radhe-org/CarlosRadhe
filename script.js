@@ -304,7 +304,6 @@ async function cargarCSV(url) {
 
         const productos = parseCSV(contenidoCSV);
 
-        console.log("Productos descargados:", productos);
 
         return productos;
 
@@ -318,12 +317,15 @@ async function cargarCSV(url) {
     /* ================= CATÁLOGO (se carga desde Google Sheets) ================= */
     let PRODUCTOS = [];
 
+    const CATALOGO_LOTE = 8;   // cuántos productos se muestran por tanda
+
     const state = {
       filter: "Todos",
-      cart: {},          // Clave: "id::color" o "id" si no tiene colores
-      selectedColor: {}, // Clave: id -> nombre de color activo en la tarjeta/ficha
+      cart: {},
+      selectedColor: {},
       payment: "transferencia",
-      catalogo: "cargando" 
+      catalogo: "cargando",
+      visibles: CATALOGO_LOTE   // cuántos productos están cargados en pantalla
     };
 
     const $ = (sel) => document.querySelector(sel);
@@ -393,13 +395,15 @@ async function cargarCSV(url) {
       `;
     }
 
-    function renderCatalog() {
+    function renderCatalog(desde = 0) {
       const grid = $("#catalogGrid");
       // Mientras carga o si falló, se muestra un mensaje (nunca productos de prueba)
       $("#filters").style.display = state.catalogo === "listo" ? "" : "none";
 
       if (state.catalogo !== "listo") {
+       
         grid.innerHTML = catalogMessageHTML();
+        actualizarSentinelCatalogo(0);
         return;
       }
 
@@ -407,7 +411,9 @@ async function cargarCSV(url) {
         ? PRODUCTOS
         : PRODUCTOS.filter(p => p.cat === state.filter);
 
-      grid.innerHTML = items.map(p => {
+      const lote = items.slice(desde, state.visibles);
+
+      const html = lote.map(p => {
 
         const precios = calcularPrecioProducto(p);
 
@@ -493,9 +499,58 @@ async function cargarCSV(url) {
             </div>
           </article>
         `;
-      }).join("");
-    }
+          }).join("");
 
+      if (desde === 0) {
+        grid.innerHTML = html;
+      } else {
+        grid.insertAdjacentHTML("beforeend", html);   // agrega solo las nuevas
+      }
+
+      actualizarSentinelCatalogo(items.length);
+    }
+      /* ================= CARGA PROGRESIVA DEL CATÁLOGO (lazy loading) ================= */
+
+  function productosDelFiltro() {
+    return state.filter === "Todos"
+      ? PRODUCTOS
+      : PRODUCTOS.filter(p => p.cat === state.filter);
+  }
+
+  function cargarMasProductos() {
+    if (state.catalogo !== "listo") return;
+
+    const total = productosDelFiltro().length;
+
+    if (state.visibles >= total) return;
+
+    const desde = state.visibles;
+    state.visibles += CATALOGO_LOTE;
+
+    renderCatalog(desde);
+  }
+
+  // Se activa cuando el usuario se acerca al final de la lista (400 px antes)
+  const catalogoObserver = ("IntersectionObserver" in window)
+    ? new IntersectionObserver((entries) => {
+        if (entries.some(entry => entry.isIntersecting)) cargarMasProductos();
+      }, { rootMargin: "400px 0px" })
+    : null;
+
+  function actualizarSentinelCatalogo(total) {
+    const more = $("#catalogMore");
+
+    if (!more) return;
+
+    const quedan = state.catalogo === "listo" && state.visibles < total;
+
+    more.hidden = !quedan;
+
+    if (catalogoObserver) {
+      catalogoObserver.unobserve(more);
+      if (quedan) catalogoObserver.observe(more);   // vuelve a medir tras cada tanda
+    }
+  }
     
   function calcTotals() {
       let units = 0;
@@ -785,6 +840,7 @@ async function cargarCSV(url) {
         const id = btn.dataset.selectColor;
         state.selectedColor[id] = btn.dataset.color;
         renderCatalog();
+
         updateCartBar();
         renderSummaryModal();
       } else if (e.target.matches("[data-add]")) {
@@ -808,7 +864,9 @@ async function cargarCSV(url) {
         openProductModal(id);
       } else if (e.target.closest("[data-open-conditions]") || e.target.id === "btnOpenConditions") {
         openModal("#modalConditions");
-
+            } else if (e.target.id === "btnMoreProducts") {
+        cargarMasProductos();
+      } else if (e.target.id === "btnRetryCatalog") {
       } else if (e.target.id === "btnRetryCatalog") {
         iniciarCatalogo();
       } else if (e.target.id === "btnOpenSummary") {
@@ -828,6 +886,8 @@ async function cargarCSV(url) {
       document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
       e.target.classList.add("active");
       state.filter = e.target.dataset.cat;
+      state.filter = e.target.dataset.cat;
+      state.visibles = CATALOGO_LOTE;
       renderCatalog();
     });
 
@@ -1635,4 +1695,51 @@ async function cargarCSV(url) {
     openModal(false);
   }
 
+})();
+
+/* ================= ZOOM TIPO LUPA EN IMÁGENES DE PRODUCTO ================= */
+(() => {
+  const ZOOM_SCALE = 1.95; // Probá entre 1.7 y 2.3 según la resolución de tus fotos
+
+  function setZoomOrigin(mediaEl, clientX, clientY) {
+    const img = mediaEl.querySelector("img");
+    if (!img) return;
+
+    const rect = mediaEl.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    const xPct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+    const yPct = Math.max(0, Math.min(100, ((clientY - rect.top) / rect.height) * 100));
+
+    img.style.transformOrigin = `${xPct.toFixed(1)}% ${yPct.toFixed(1)}%`;
+    img.style.transform = `scale(${ZOOM_SCALE})`;
+  }
+
+  function resetZoom(mediaEl) {
+    mediaEl.classList.remove("is-zooming");
+    const img = mediaEl.querySelector("img");
+    if (!img) return;
+    img.style.transformOrigin = "center center";
+    img.style.transform = "scale(1)";
+  }
+
+  document.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const mediaEl = e.target.closest(".product-media");
+    if (!mediaEl) return;
+
+    mediaEl.classList.add("is-zooming");
+    setZoomOrigin(mediaEl, e.clientX, e.clientY);
+  });
+
+  document.addEventListener("pointerleave", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const mediaEl = e.target.closest?.(".product-media");
+    if (mediaEl) resetZoom(mediaEl);
+  }, true);
+
+  document.addEventListener("pointercancel", (e) => {
+    const mediaEl = e.target.closest?.(".product-media");
+    if (mediaEl) resetZoom(mediaEl);
+  }, true);
 })();
