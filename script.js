@@ -867,7 +867,6 @@ async function cargarCSV(url) {
             } else if (e.target.id === "btnMoreProducts") {
         cargarMasProductos();
       } else if (e.target.id === "btnRetryCatalog") {
-      } else if (e.target.id === "btnRetryCatalog") {
         iniciarCatalogo();
       } else if (e.target.id === "btnOpenSummary") {
         renderSummaryModal();
