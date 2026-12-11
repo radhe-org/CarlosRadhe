@@ -23,11 +23,19 @@
     "blanco": "#F8FAFC",
     "gris": "#64748B",
     "rosa": "#F472B6",
+    "rosado": "#F472B6",
     "morado": "#8B5CF6",
     "amarillo": "#FBBF24",
     "rojo": "#EF4444",
     "decorado": "#F472B6",
     "acero": "#94A3B8",
+    "azul petróleo": "#1D4ED8", 
+    "verde claro": "#9ed949",
+    "coral": "#F472B6",
+    "bordeaux": "#7C1C2A",
+    "celeste": "#38BDF8",
+    "lila": "#A78BFA",
+    "beige": "#F5F5DC",
     "surtido": SURTIDO.bg
   };
 
@@ -1264,7 +1272,7 @@ async function cargarCSV(url) {
 
   const STORAGE_KEY = "unsapito_cookie_consent";
   const CONSENT_VERSION = 1;
-  const CONSENT_MAX_AGE_DAYS = 365; // pasado este tiempo se vuelve a preguntar
+  const CONSENT_MAX_AGE_DAYS = 200; // pasado este tiempo se vuelve a preguntar
 
   const modal = document.getElementById("cookieConsent");
 
