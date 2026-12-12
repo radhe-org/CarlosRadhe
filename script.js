@@ -1,12 +1,15 @@
 
     /* ================= CONFIGURACIÓN CENTRAL ================= */
-    const CONFIG = {
-      
-      MINIMO_MAYORISTA: 12,
-      DESCUENTO_MAYORISTA: 0.20,     // 20%
-      DESCUENTO_TRANSFERENCIA: 0.05, // 5% extra acumulable
-      WHATSAPP: "59899518768"        // Cambiar por tu número real con código de país (sin + ni espacios)
-    };
+   
+
+const CONFIG = Object.freeze({
+  MINIMO_MAYORISTA: 12,
+  DESCUENTO_MAYORISTA: 0.20,     // 20%
+  DESCUENTO_TRANSFERENCIA: 0.05, // 5% extra acumulable
+  WHATSAPP: "59899518768"
+});
+
+
     const URL_CATALOGO="https://docs.google.com/spreadsheets/d/e/2PACX-1vRBtIdnKvnB9563Hyu2bg-VeAdrlIB8gd47yoJRXNLoISEhfzEaCQ_zu9ixfDdOBIZLCtai6oo3dU9g/pub?output=csv"
     const SURTIDO = {
       nombre: "Surtido",
@@ -14,30 +17,110 @@
     };
 
       // Mapa de colores conocidos  estandar(usar en caso de no cargar los colores o no tener colores)
-  const PALETA_COLORES = {
-    "negro": "#1E293B",
-    "verde": "#305120",
-    "verde lima": "#9ed949",
-    "naranja": "#e0660c",
-    "azul": "#1D4ED8",
-    "blanco": "#F8FAFC",
-    "gris": "#64748B",
-    "rosa": "#F472B6",
-    "rosado": "#F472B6",
-    "morado": "#8B5CF6",
-    "amarillo": "#FBBF24",
-    "rojo": "#EF4444",
-    "decorado": "#F472B6",
-    "acero": "#94A3B8",
-    "azul petróleo": "#1D4ED8", 
-    "verde claro": "#9ed949",
-    "coral": "#F472B6",
-    "bordeaux": "#7C1C2A",
-    "celeste": "#38BDF8",
-    "lila": "#A78BFA",
-    "beige": "#F5F5DC",
-    "surtido": SURTIDO.bg
-  };
+ const PALETA_COLORES = {
+  // Base y neutros
+  "negro": "#1E293B",
+  "negro mate": "#0F172A",
+  "carbón": "#1F2937",
+  "grafito": "#334155",
+  "gris": "#64748B",
+  "gris claro": "#CBD5E1",
+  "gris oscuro": "#374151",
+  "plata": "#C0C0C0",
+  "acero": "#94A3B8",
+  "acero inoxidable": "#94A3B8",
+  "blanco": "#F8FAFC",
+  "blanco hueso": "#F3EFE6",
+  "crema": "#F5EEDC",
+  "marfil": "#FFFFF0",
+  "beige": "#D8C3A5",
+  "arena": "#E6D5B8",
+  "cemento": "#9CA3AF",
+
+  // Verdes
+  "verde": "#305120",
+  "verde oscuro": "#14532D",
+  "verde militar": "#4B5320",
+  "verde oliva": "#6B8E23",
+  "verde musgo": "#4A5D23",
+  "verde bosque": "#166534",
+  "verde esmeralda": "#059669",
+  "verde lima": "#9ed949",
+  "verde claro": "#9ed949",
+  "verde menta": "#6EE7B7",
+  "verde agua": "#5EEAD4",
+  "verde pastel": "#BBF7D0",
+  "verde botella": "#064E3B",
+  "pistacho": "#A3E635",
+
+  // Azules y turquesas
+  "azul": "#1D4ED8",
+  "azul marino": "#1E3A8A",
+  "azul noche": "#0F172A",
+  "azul oscuro": "#172554",
+  "azul rey": "#2563EB",
+  "azul eléctrico": "#0284C7",
+  "azul claro": "#60A5FA",
+  "azul pastel": "#BFDBFE",
+  "azul petróleo": "#0F4C5C",
+  "celeste": "#38BDF8",
+  "cielo": "#7DD3FC",
+  "turquesa": "#06B6D4",
+  "cian": "#06B6D4",
+  "aguamarina": "#2DD4BF",
+  "teal": "#0D9488",
+
+  // Rojos, rosas y lilas
+  "rojo": "#EF4444",
+  "rojo oscuro": "#991B1B",
+  "rojo pasión": "#DC2626",
+  "bordo": "#7F1D1D",
+  "borgoña": "#881337",
+  "vino": "#581C87",
+  "coral": "#F87171",
+  "salmón": "#FB7185",
+  "durazno": "#FDBA74",
+  "rosa": "#F472B6",
+  "rosado": "#F472B6",
+  "rosa claro": "#FBCFE8",
+  "rosa pastel": "#F9A8D4",
+  "rosa viejo": "#D8A7B1",
+  "fucsia": "#EC4899",
+  "magenta": "#DB2777",
+  "lila": "#C084FC",
+  "lavanda": "#DDD6FE",
+  "morado": "#8B5CF6",
+  "violeta": "#7C3AED",
+  "púrpura": "#6D28D9",
+
+  // Naranjas, amarillos y marrones
+  "naranja": "#e0660c",
+  "naranja oscuro": "#C2410C",
+  "mandarina": "#FB923C",
+  "ámbar": "#D97706",
+  "amarillo": "#FBBF24",
+  "amarillo claro": "#FEF08A",
+  "amarillo pastel": "#FDE68A",
+  "mostaza": "#CA8A04",
+  "dorado": "#EAB308",
+  "oro": "#D4AF37",
+  "cobre": "#B45309",
+  "bronce": "#92400E",
+  "marrón": "#78350F",
+  "café": "#451A03",
+  "chocolate": "#3E2723",
+  "canela": "#A16207",
+  "tostado": "#9A3412",
+  "cuero": "#854D0E",
+
+  // Especiales
+  "decorado": "#F472B6",
+  "estampado": "#8B5CF6",
+  "metalizado": "#D4AF37",
+  "brillante": "#FACC15",
+  "dorado": "#FBBF24",
+  "surtido": SURTIDO.bg
+};
 
   // Quita los caracteres que permiten inyectar HTML o romper atributos
   function limpiarTexto(valor) {
@@ -825,7 +908,7 @@ async function cargarCSV(url) {
       const msg = buildOrderMessage();
       if (!msg) return;
       const url = `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(msg)}`;
-      window.open(url, "_blank");
+      window.open(url, "_blank", "noopener,noreferrer");
     }
 
     async function copyOrderMessage() {
@@ -1085,64 +1168,7 @@ async function cargarCSV(url) {
       }
 
 
-  (() => {
-  const year = document.getElementById("footerYear");
-  if (year) year.textContent = new Date().getFullYear();
-
-  const modalByName = {
-    about: document.getElementById("footerModalAbout"),
-    terms: document.getElementById("footerModalTerms"),
-    contact: document.getElementById("footerModalContact")
-  };
-
-  let previouslyFocused = null;
-  let previousBodyOverflow = "";
-
-  function openModal(modal) {
-    if (!modal) return;
-
-    previouslyFocused = document.activeElement;
-    previousBodyOverflow = document.body.style.overflow;
-
-    modal.classList.add("is-open");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    modal.querySelector("[data-footer-close]")?.focus();
-  }
-
-  function closeModal(modal) {
-    if (!modal) return;
-
-    modal.classList.remove("is-open");
-    modal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = previousBodyOverflow;
-    previouslyFocused?.focus();
-  }
-
-  document.querySelectorAll("[data-footer-open]").forEach((button) => {
-    button.addEventListener("click", () => {
-      openModal(modalByName[button.dataset.footerOpen]);
-    });
-  });
-
-  document.querySelectorAll(".footer-modal").forEach((modal) => {
-    modal.querySelectorAll("[data-footer-close]").forEach((button) => {
-      button.addEventListener("click", () => closeModal(modal));
-    });
-
-    modal.addEventListener("click", (event) => {
-      if (event.target === modal) closeModal(modal);
-    });
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") return;
-
-    const openModalElement = document.querySelector(".footer-modal.is-open");
-    if (openModalElement) closeModal(openModalElement);
-  });
-})();
-
+  
 
 
 
