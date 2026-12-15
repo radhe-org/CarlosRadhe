@@ -52,7 +52,6 @@
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
-
     .header-inner {
       max-width: 1120px;
       margin: 0 auto;
@@ -62,7 +61,6 @@
       justify-content: space-between;
       gap: 12px;
     }
-
     .brand {
       display: flex;
       align-items: center;
@@ -93,8 +91,6 @@
       color: var(--text-muted);
       font-weight: 500;
     }
-
-
   .header-actions {
   display: flex;
   align-items: center;
@@ -116,32 +112,26 @@
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
 }
-
 .btn-arrepentimiento:hover {
   background: var(--brand-dark);
   border-color: var(--brand-dark);
   color: #FFFFFF;
 }
-
 .btn-arrepentimiento:active {
   transform: scale(0.98);
 }
-
 .btn-arrepentimiento:focus-visible {
   outline: 3px solid var(--brand-lime);
   outline-offset: 2px;
 }
-
 @media (prefers-reduced-motion: reduce) {
   .btn-arrepentimiento {
     transition: none;
   }
-
   .btn-arrepentimiento:active {
     transform: none;
   }
 }
-
     .btn-outline {
       background: #FFFFFF;
       color: var(--brand-dark);
@@ -153,7 +143,6 @@
       cursor: pointer;
       transition: background 0.15s ease;
     }
-
     .btn-outline:hover { background: var(--brand-soft); }
     /* Contenedor general */
     .container {
@@ -295,7 +284,6 @@
   cursor: zoom-in;
   overflow: hidden;
 }
-
 .product-media img {
   width: 100%;
   height: 100%;
@@ -311,13 +299,11 @@
   .product-media.is-zooming {
     cursor: zoom-out;
   }
-
   .product-media.is-zooming img {
     transform: scale(1.95);
     transition: transform 0.18s ease-out;
   }
 }
-
 /* Respetar usuarios con movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
   .product-media img,
@@ -327,7 +313,6 @@
     transform-origin: center center !important;
   }
 }
-
     .product-placeholder {
       text-align: center;
       padding: 16px;
@@ -662,6 +647,12 @@
       font-weight: 800;
       cursor: pointer;
     }
+    .modal-backdrop button:focus-visible,
+    .footer-modal button:focus-visible,
+    .footer-modal a:focus-visible {
+      outline: 3px solid var(--brand-lime);
+      outline-offset: 3px;
+    }
     .summary-list {
       list-style: none;
       margin-bottom: 14px;
@@ -820,19 +811,13 @@
       resize: vertical;
       min-height: 72px;
     }
-
-  
-
-
-/* FOOTER UN SAPITO */
-
+/* FOOTER  */
 .site-footer {
   margin-top: 48px;
   padding: 38px 20px 0;
   background: var(--brand-dark, #305120);
   color: #fff;
 }
-
 .footer-container {
   width: min(1120px, 100%);
   margin: 0 auto;
@@ -840,17 +825,15 @@
   grid-template-columns: 1.15fr 1.25fr 1fr 1fr;
   gap: 28px;
 }
-
 .footer-logo {
   display: block;
-  width: min(150px, 100%);
-  height: auto;
+  width: min(100px, 100%);
+  height: min(100px, 100%);
   object-fit: contain;
   padding: 2px;
-  border-radius: 18px;
+  border-radius: 25px;
   background: #fff;
 }
-
 .footer-brand p,
 .footer-column p {
   margin: 10px 0 0;
@@ -858,7 +841,6 @@
   overflow-wrap: anywhere;
   font-size: .9rem;
 }
-
 .footer-column h2 {
   margin: 0 0 12px;
   color: #fff;
@@ -870,12 +852,10 @@
   color: #fff;
   text-underline-offset: 3px;
 }
-
 .site-footer a:hover,
 .site-footer a:focus-visible {
   color: var(--brand-lime, #9ed949);
 }
-
 .footer-links button {
   display: block;
   margin: 9px 0;
@@ -900,7 +880,6 @@
   gap: 9px;
   margin-top: 15px;
 }
-
 .footer-socials .footer-social {
   display: inline-flex;
   align-items: center;
@@ -914,14 +893,12 @@
   text-decoration: none;
   transition: background .15s ease, color .15s ease;
 }
-
 .footer-socials .footer-social:hover,
 .footer-socials .footer-social:focus-visible {
   background: var(--brand-lime, #9ed949);
   border-color: var(--brand-lime, #9ed949);
   color: var(--brand-dark, #305120);
 }
-
 .footer-demo-note,
 .footer-test-label {
   display: inline-block;
@@ -934,7 +911,6 @@
   font-size: .76rem !important;
   font-weight: 700;
 }
-
 .demo-value {
   color: #f0eeed;
   font-weight: 800;
@@ -946,7 +922,6 @@
   border-top: 1px solid rgb(255 255 255 / 25%);
   text-align: center;
 }
-
 .footer-bottom p {
   margin: 0;
   font-size: .82rem;
@@ -954,7 +929,6 @@
 .footer-bottom .footer-test-label {
   margin-top: 8px !important;
 }
-
 /* MODALES */
 .footer-modal {
   position: fixed;
@@ -966,11 +940,9 @@
   padding: 20px;
   background: rgb(15 23 42 / 65%);
 }
-
 .footer-modal.is-open {
   display: flex;
 }
-
 .footer-modal__panel {
   position: relative;
   width: min(620px, 100%);
@@ -983,7 +955,6 @@
   color: var(--text, #1E293B);
   box-shadow: var(--shadow, 0 6px 20px rgba(15, 23, 42, .06));
 }
-
 .footer-modal__header {
   display: flex;
   align-items: flex-start;
@@ -994,13 +965,11 @@
   border-bottom: 1px solid var(--border, #E2E8F0);
   border-radius: 12px 12px 0 0;
 }
-
 .footer-modal__header h2 {
   margin: 0;
   color: var(--brand-dark, #305120);
   font-size: 1.25rem;
 }
-
 .footer-modal__close {
   flex: 0 0 auto;
   width: 34px;
@@ -1013,66 +982,50 @@
   line-height: 1;
   cursor: pointer;
 }
-
 .footer-modal__content p,
 .footer-modal__panel > p {
   margin: 0 0 12px;
   color: var(--text-muted, #475569);
   line-height: 1.65;
 }
-
 .footer-modal__content strong,
 .footer-modal__panel strong {
   color: var(--text, #1E293B);
 }
-
 .footer-modal__content a,
 .footer-modal__panel a {
   color: var(--brand-dark, #305120);
   font-weight: 700;
 }
-
 .footer-modal .footer-demo-note {
   color: var(--brand-dark, #305120);
   background: var(--brand-soft, #F0F9E8);
   border-color: var(--brand-lime, #9ed949);
 }
-
 /* RESPONSIVE */
-
 @media (max-width: 900px) {
   .footer-container {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 26px;
   }
 }
-
 @media (max-width: 520px) {
   .site-footer {
     padding: 30px 18px 0;
   }
-
   .footer-container {
     grid-template-columns: 1fr;
     gap: 24px;
   }
-
   .footer-modal {
     padding: 12px;
   }
-
   .footer-modal__panel {
     padding: 19px;
     max-height: 88vh;
   }
 }
-
-
-
-/* =========================================
-   GESTOR DE COOKIES - UN SAPITO
-========================================= */
-
+   /* GESTOR DE COOKIES - UN SAPITO */
 .cookie-consent {
   position: fixed;
   inset: 0;
@@ -1082,18 +1035,15 @@
   justify-content: center;
   padding: 20px;
 }
-
 .cookie-consent.is-visible {
   display: flex;
 }
-
 .cookie-consent__overlay {
   position: absolute;
   inset: 0;
   background: rgba(15, 23, 42, 0.58);
   backdrop-filter: blur(3px);
 }
-
 .cookie-consent__dialog {
   position: relative;
   z-index: 1;
@@ -1108,7 +1058,6 @@
   box-shadow: var(--shadow);
   animation: cookieModalIn 0.25s ease;
 }
-
 @keyframes cookieModalIn {
   from {
     opacity: 0;
@@ -1120,9 +1069,7 @@
     transform: translateY(0) scale(1);
   }
 }
-
 /* Marca */
-
 .cookie-consent__brand {
   display: flex;
   align-items: center;
@@ -1133,7 +1080,6 @@
   font-weight: 900;
   letter-spacing: 1px;
 }
-
 .cookie-consent__leaf {
   display: grid;
   place-items: center;
@@ -1143,9 +1089,7 @@
   background: var(--brand-soft);
   font-size: 19px;
 }
-
 /* Textos */
-
 .cookie-consent__dialog h2 {
   margin: 0 0 12px;
   color: var(--text);
@@ -1153,14 +1097,12 @@
   font-weight: 800;
   line-height: 1.25;
 }
-
 .cookie-consent__dialog p {
   margin: 0 0 15px;
   color: var(--text-muted);
   font-size: 0.92rem;
   line-height: 1.65;
 }
-
 .cookie-consent__dialog a {
   display: inline-block;
   margin-bottom: 22px;
@@ -1170,15 +1112,12 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-
 /* Botones */
-
 .cookie-consent__actions {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
-
 .cookie-btn {
   width: 100%;
   min-height: 46px;
@@ -1195,55 +1134,44 @@
     border-color 0.2s ease,
     transform 0.2s ease;
 }
-
 .cookie-btn:active {
   transform: scale(0.98);
 }
-
 .cookie-btn--primary {
   background: var(--brand-dark);
   color: #fff;
 }
-
 .cookie-btn--primary:hover {
   background: var(--brand-lime);
   color: var(--brand-dark);
 }
-
 .cookie-btn--secondary {
   border-color: var(--border);
   background: var(--bg);
   color: var(--text);
 }
-
 .cookie-btn--secondary:hover {
   border-color: var(--brand-dark);
   background: var(--brand-soft);
 }
-
 .cookie-btn--text {
   background: transparent;
   color: var(--text-muted);
 }
-
 .cookie-btn--text:hover {
   color: var(--brand-dark);
 }
-
 /* Preferencias */
-
 .cookie-consent__heading {
   display: flex;
   align-items: center;
   gap: 12px;
   margin-bottom: 18px;
 }
-
 .cookie-consent__heading h2 {
   margin: 0;
   font-size: 1.2rem;
 }
-
 .cookie-consent__heading button {
   width: 36px;
   height: 36px;
@@ -1254,7 +1182,6 @@
   font-size: 1.2rem;
   cursor: pointer;
 }
-
 .cookie-category {
   margin: 14px 0;
   padding: 15px;
@@ -1262,7 +1189,6 @@
   border-radius: 12px;
   background: var(--bg-soft);
 }
-
 .cookie-category__header {
   display: flex;
   align-items: center;
@@ -1270,25 +1196,20 @@
   gap: 12px;
   margin-bottom: 7px;
 }
-
 .cookie-category__header strong {
   color: var(--text);
   font-size: 0.9rem;
 }
-
 .cookie-category p {
   margin: 0;
   font-size: 0.82rem;
 }
-
 .cookie-always {
   color: var(--wa-dark);
   font-size: 0.75rem;
   font-weight: 800;
 }
-
 /* Interruptores */
-
 .cookie-switch {
   position: relative;
   display: inline-block;
@@ -1296,13 +1217,11 @@
   height: 24px;
   flex: 0 0 auto;
 }
-
 .cookie-switch input {
   width: 0;
   height: 0;
   opacity: 0;
 }
-
 .cookie-switch span {
   position: absolute;
   inset: 0;
@@ -1311,7 +1230,6 @@
   cursor: pointer;
   transition: background 0.2s ease;
 }
-
 .cookie-switch span::before {
   position: absolute;
   content: "";
@@ -1323,34 +1241,26 @@
   background: #fff;
   transition: transform 0.2s ease;
 }
-
 .cookie-switch input:checked + span {
   background: var(--brand-dark);
 }
-
 .cookie-switch input:checked + span::before {
   transform: translateX(20px);
 }
-
 .cookie-switch input:focus-visible + span {
   outline: 3px solid var(--brand-lime);
   outline-offset: 3px;
 }
-
 /* Accesibilidad */
-
 .cookie-consent button:focus-visible,
 .cookie-consent a:focus-visible {
   outline: 3px solid var(--brand-lime);
   outline-offset: 3px;
 }
-
 body.cookie-modal-open {
   overflow: hidden;
 }
-
 /* Responsive */
-
 @media (max-width: 520px) {
   .cookie-consent {
     align-items: flex-end;
@@ -1393,18 +1303,14 @@ body.cookie-modal-open {
   object-fit: cover;
   flex-shrink: 0;
 }
-
 .cookie-consent__dialog:focus {
   outline: none;
 }
-
 #cookieMainView[hidden],
 #cookiePreferencesView[hidden] {
   display: none;
 }
-
 /* Botón de arrepentimiento: estado del envío */
-
 .withdrawal-status {
   margin: 12px 0 0;
   padding: 12px 14px;
@@ -1413,23 +1319,19 @@ body.cookie-modal-open {
   line-height: 1.5;
   white-space: pre-line;
 }
-
 .withdrawal-status[hidden] {
   display: none;
 }
-
 .withdrawal-status--ok {
   background: var(--brand-soft);
   border: 1px solid var(--brand-lime);
   color: var(--brand-dark);
 }
-
 .withdrawal-status--warn {
   background: var(--offer-soft);
   border: 1px solid #FDBA74;
   color: var(--text);
 }
-
 .withdrawal-hp {
   position: absolute;
   left: -9999px;
@@ -1437,9 +1339,7 @@ body.cookie-modal-open {
   height: 1px;
   opacity: 0;
 }
-
 /* Mensaje del catálogo (cargando / no disponible) */
-
 .catalog-message {
   grid-column: 1 / -1;
   background: #FFFFFF;
@@ -1449,52 +1349,41 @@ body.cookie-modal-open {
   text-align: center;
   color: var(--text-muted);
 }
-
 .catalog-message h3 {
   color: var(--brand-dark);
   font-size: 1.1rem;
   margin-bottom: 6px;
 }
-
 .catalog-message p {
   max-width: 460px;
   margin: 0 auto 14px;
   font-size: 0.92rem;
 }
-
 .catalog-message-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   justify-content: center;
 }
-
 .catalog-message-actions .btn-secondary {
   margin-top: 0;
 }
-
 .catalog-message-actions a.btn-primary-wa {
   display: inline-block;
   text-decoration: none;
 }
-
 /* Carga progresiva del catálogo */
-
 .catalog-more {
   display: flex;
   justify-content: center;
   padding: 18px 0 4px;
 }
-
 .catalog-more[hidden] {
   display: none;
 }
-
 .catalog-more .btn-secondary {
   margin-top: 0;
 }
-
-
 .whatsapp-float {
   position: fixed;
   width: 60px;
@@ -1511,35 +1400,28 @@ body.cookie-modal-open {
   z-index: 9999;
   transition: transform 0.2s ease, background-color 0.2s ease;
 }
-
 .whatsapp-float:hover {
   background-color: #20ba5a;
   transform: scale(1.08);
 }
-
-
 .summary-actions-top {
   display: flex;
   justify-content: flex-end;
   margin-bottom: 8px;
 }
-
 .summary-right {
   display: flex;
   align-items: center;
   gap: 10px;
 }
-
 .summary-unit-price {
   font-size: 0.76rem;
   color: var(--text-muted);
 }
-
 .summary-line-total {
   min-width: 68px;
   text-align: right;
 }
-
 .summary-empty {
   justify-content: center !important;
   color: var(--text-muted);

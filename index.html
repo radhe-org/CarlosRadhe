@@ -13,7 +13,7 @@
 
 <link rel="canonical" href="https://www.unsapito.uy/" />
 <!-- Favicon -->
-<link rel="icon" type="image/png" href="/img/logo_un_sapito.png" />
+<link rel="icon" type="image/png" href="/img/logo_un_sapito.webp" />
 
 <!-- Open Graph: compartir en redes sociales -->
 <meta property="og:type" content="website" />
@@ -132,6 +132,7 @@
       </div>
     </section>
 
+
   <section class="catalog-intro reveal" aria-labelledby="catalogTitle">
   <h2 id="catalogTitle">Nuestro catálogo de termos, mates y accesorios</h2>
   <p>
@@ -155,7 +156,7 @@
       <div class="faq-grid">
         <div class="faq-item">
           <h3>¿Cómo funciona la compra?</h3>
-         <p>Elegís el color de cada producto, sumás las unidades con el botón + y tocás "Ver pedido y pagar". Se abre WhatsApp con el detalle de tu pedido para confirmar disponibilidad y coordinar el pago.</p>
+         <p>Elegís el color de cada producto, sumás las unidades con el botón + y tocás "Confirmar por WhatsApp". Se abre WhatsApp con el detalle de tu pedido para confirmar disponibilidad y coordinar el pago.</p>
         </div>
         <div class="faq-item">
           <h3>¿El pedido mayorista puede ser surtido?</h3>
@@ -178,25 +179,25 @@
         </div>
         <div class="cart-progress" id="barProgress">Sumá 12 unidades surtidas para activar 20% OFF mayorista</div>
       </div>
-      <button class="btn-primary-wa" id="btnOpenSummary" disabled>Ver pedido y pagar</button>
+      <button class="btn-primary-wa" id="btnOpenSummary" disabled>Confirmar por WhatsApp</button>
     </div>
   </div>
   <!-- Modal 1: Detalle de producto -->
-  <div class="modal-backdrop" id="modalProduct" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" id="modalProduct" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="mpTitle">
     <div class="modal">
       <div class="modal-header">
         <h3 id="mpTitle">Detalle del producto</h3>
-        <button class="modal-close" data-close>&times;</button>
+        <button class="modal-close" data-close aria-label="Cerrar">&times;</button>
       </div>
       <div id="mpBody"></div>
     </div>
   </div>
   <!-- Modal 2: Condiciones comerciales -->
-  <div class="modal-backdrop" id="modalConditions" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" id="modalConditions" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="conditionsTitle">
     <div class="modal">
       <div class="modal-header">
-        <h3>Condiciones de compra y envíos</h3>
-        <button class="modal-close" data-close>&times;</button>
+        <h3 id="conditionsTitle">Condiciones de compra y envíos</h3>
+        <button class="modal-close" data-close aria-label="Cerrar">&times;</button>
       </div>
       <p style="margin-bottom:10px; font-size:0.92rem;">
         <strong>1. Precios y moneda:</strong> Los precios publicados se expresan en pesos uruguayos (UYU) e incluyen el IVA. Los precios y promociones aplicables serán los informados al momento de confirmar el pedido.<br><br>
@@ -211,7 +212,7 @@
 
 
 
-    <div class="modal-backdrop" id="modalWithdrawal" role="dialog" aria-modal="true" aria-labelledby="withdrawalTitle">
+    <div class="modal-backdrop" id="modalWithdrawal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="withdrawalTitle">
     <div class="modal">
       <div class="modal-header">
         <h3 id="withdrawalTitle">Derecho de arrepentimiento</h3>
@@ -270,7 +271,7 @@
 
         <label for="withdrawalMessage">Comentarios adicionales (opcional)</label>
         <textarea id="withdrawalMessage" name="message" rows="3"></textarea>
-        <input type="checkbox" name="botcheck" class="withdrawal-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <input type="checkbox" name="botcheck" class="withdrawal-hp" tabindex="-1" aria-hidden="true" />
 
         <p id="withdrawalStatus" class="withdrawal-status" role="status" aria-live="polite" hidden></p>
         <button type="submit" class="btn-primary-wa full-width">
@@ -280,12 +281,13 @@
     </div>
   </div>
 
+
   <!-- Modal 3: Resumen de pedido y medio de pago -->
-  <div class="modal-backdrop" id="modalSummary" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" id="modalSummary" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="summaryTitle">
     <div class="modal">
       <div class="modal-header">
-        <h3>Tu pedido para confirmar</h3>
-        <button class="modal-close" data-close>&times;</button>
+        <h3 id="summaryTitle">Tu pedido para confirmar</h3>
+        <button class="modal-close" data-close aria-label="Cerrar">&times;</button>
       </div>
       <ul class="summary-list" id="summaryList"></ul>
       <div style="font-size:0.86rem; font-weight:800; color:var(--brand-dark);">Elegí cómo querés pagar:</div>
@@ -378,10 +380,10 @@
 </footer>
 
 <!-- SOBRE NOSOTROS -->
-<div class="footer-modal" id="footerModalAbout" role="dialog" aria-modal="true" aria-hidden="true">
+<div class="footer-modal" id="footerModalAbout" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="footerModalAboutTitle">
   <div class="footer-modal__panel" tabindex="-1">
     <div class="footer-modal__header">
-      <h2>Sobre nosotros</h2>
+      <h2 id="footerModalAboutTitle">Sobre nosotros</h2>
       <button type="button" class="footer-modal__close" data-footer-close aria-label="Cerrar">×</button>
     </div>
     <p>En Un Sapito somos vendedores directos de termos, mates, botellas térmicas, calderas y accesorios. Nuestra visión es acercar estos productos a más personas, con una atención clara y cercana y opciones para cada necesidad. Estamos en Montevideo y llegamos a todo Uruguay con envíos al interior y atención por WhatsApp. Queremos que cada cliente pueda elegir con confianza, consultar disponibilidad y armar un pedido a su medida.</p>
@@ -392,10 +394,10 @@
 </div>
 
 <!-- TÉRMINOS Y CONDICIONES -->
-<div class="footer-modal" id="footerModalTerms" role="dialog" aria-modal="true" aria-hidden="true">
+<div class="footer-modal" id="footerModalTerms" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="footerModalTermsTitle">
   <div class="footer-modal__panel" tabindex="-1">
     <div class="footer-modal__header">
-      <h2>Términos y condiciones</h2>
+      <h2 id="footerModalTermsTitle">Términos y condiciones</h2>
       <button type="button" class="footer-modal__close" data-footer-close aria-label="Cerrar">×</button>
     </div>
 
@@ -419,10 +421,10 @@
 </div>
 
 <!-- POLÍTICA DE PRIVACIDAD -->
-<div class="footer-modal" id="footerModalPrivacy" role="dialog" aria-modal="true" aria-hidden="true">
+<div class="footer-modal" id="footerModalPrivacy" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="footerModalPrivacyTitle">
   <div class="footer-modal__panel" tabindex="-1">
     <div class="footer-modal__header">
-      <h2>Política de privacidad</h2>
+      <h2 id="footerModalPrivacyTitle">Política de privacidad</h2>
       <button type="button" class="footer-modal__close" data-footer-close aria-label="Cerrar">×</button>
     </div>
 

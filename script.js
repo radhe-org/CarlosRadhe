@@ -1,4 +1,4 @@
-
+lang="Español"
     /* ================= CONFIGURACIÓN CENTRAL ================= */
    
 
@@ -8,15 +8,13 @@ const CONFIG = Object.freeze({
   DESCUENTO_TRANSFERENCIA: 0.05, // 5% extra acumulable
   WHATSAPP: "59899518768"
 });
-
-
+// URL del catálogo en Google Sheets (CSV publicado)
     const URL_CATALOGO="https://docs.google.com/spreadsheets/d/e/2PACX-1vRBtIdnKvnB9563Hyu2bg-VeAdrlIB8gd47yoJRXNLoISEhfzEaCQ_zu9ixfDdOBIZLCtai6oo3dU9g/pub?output=csv"
     const SURTIDO = {
       nombre: "Surtido",
       bg: "conic-gradient(#1E293B 0deg 90deg, #9ed949 90deg 180deg, #e0660c 180deg 270deg, #2563EB 270deg 360deg)"
     };
-
-      // Mapa de colores conocidos  estandar(usar en caso de no cargar los colores o no tener colores)
+      // Mapa de colores conocidos  estandar para referenciar en el catálogo y mostrar el color correcto en la web
  const PALETA_COLORES = {
   // Base y neutros
   "negro": "#1E293B",
@@ -36,7 +34,6 @@ const CONFIG = Object.freeze({
   "beige": "#D8C3A5",
   "arena": "#E6D5B8",
   "cemento": "#9CA3AF",
-
   // Verdes
   "verde": "#305120",
   "verde oscuro": "#14532D",
@@ -52,7 +49,6 @@ const CONFIG = Object.freeze({
   "verde pastel": "#BBF7D0",
   "verde botella": "#064E3B",
   "pistacho": "#A3E635",
-
   // Azules y turquesas
   "azul": "#1D4ED8",
   "azul marino": "#1E3A8A",
@@ -69,12 +65,12 @@ const CONFIG = Object.freeze({
   "cian": "#06B6D4",
   "aguamarina": "#2DD4BF",
   "teal": "#0D9488",
-
   // Rojos, rosas y lilas
   "rojo": "#EF4444",
   "rojo oscuro": "#991B1B",
   "rojo pasión": "#DC2626",
   "bordo": "#7F1D1D",
+  "Bordeaux": "#7F1D1D",
   "borgoña": "#881337",
   "vino": "#581C87",
   "coral": "#F87171",
@@ -92,7 +88,6 @@ const CONFIG = Object.freeze({
   "morado": "#8B5CF6",
   "violeta": "#7C3AED",
   "púrpura": "#6D28D9",
-
   // Naranjas, amarillos y marrones
   "naranja": "#e0660c",
   "naranja oscuro": "#C2410C",
@@ -112,7 +107,6 @@ const CONFIG = Object.freeze({
   "canela": "#A16207",
   "tostado": "#9A3412",
   "cuero": "#854D0E",
-
   // Especiales
   "decorado": "#F472B6",
   "estampado": "#8B5CF6",
@@ -121,25 +115,19 @@ const CONFIG = Object.freeze({
   "dorado": "#FBBF24",
   "surtido": SURTIDO.bg
 };
-
   // Quita los caracteres que permiten inyectar HTML o romper atributos
   function limpiarTexto(valor) {
     return String(valor ?? "").replace(/[<>"'`]/g, "").trim();
   }
-
   // Solo acepta fotos locales dentro de img/ (nada de enlaces externos)
   function limpiarFoto(valor) {
     const ruta = String(valor ?? "").trim();
     const valida = /^img\/[\w\-./ ]+\.(webp|png|jpe?g)$/i.test(ruta) && !ruta.includes("..");
     return valida ? ruta : "";
   }
-
-
-  
 function renderCategoryFilters() {
     const filters = $("#filters");
     if (!filters) return;
-
     // Obtener categorías únicas desde los productos activos
     const categorias = [
         ...new Set(
@@ -148,7 +136,6 @@ function renderCategoryFilters() {
                 .filter(Boolean)
         )
     ];
-
     // Si la categoría seleccionada ya no existe, volver a Todos
     if (
         state.filter !== "Todos" &&
@@ -156,34 +143,24 @@ function renderCategoryFilters() {
     ) {
         state.filter = "Todos";
     }
-
     // Crear botones
     const fragment = document.createDocumentFragment();
-
     const opciones = ["Todos", ...categorias];
-
     opciones.forEach(categoria => {
         const button = document.createElement("button");
-
         button.type = "button";
         button.className = "filter-btn";
         button.dataset.cat = categoria;
         button.textContent = categoria;
-
         if (state.filter === categoria) {
             button.classList.add("active");
         }
-
         fragment.appendChild(button);
     });
-
     filters.replaceChildren(fragment);
 }
-
-
   function parseColoresCSV(rawColores) {
     if (!rawColores || !rawColores.trim()) return [];
-
     return rawColores
         .split(",")
         .map(c => limpiarTexto(c))
@@ -204,13 +181,10 @@ function renderCategoryFilters() {
             };
         });
 }
-
   function isActivo(val) {
       const norm = String(val || "").trim().toUpperCase();
       return norm === "VERDADERO" || norm === "TRUE" || norm === "SI" || norm === "1";
   }
-
-    
     function adaptarProductos(filas) {
 
         return filas
@@ -246,138 +220,102 @@ function renderCategoryFilters() {
             })
             .filter(producto => producto !== null);
     }
-
-
-
-
-  
 function calcularPrecioProducto(producto) {
     // Precio original del producto
     const precioOriginal = Number(producto.precio) || 0;
-
     // Porcentaje de descuento individual
     const descuento = Number(producto.descuento) || 0;
-
     // Evitamos descuentos negativos o superiores al 100%
     const descuentoValido = Math.min(100, Math.max(0, descuento));
-
     // Calculamos el precio final con descuento
     const precioFinal = precioOriginal * (1 - descuentoValido / 100);
-
     return {
         precioOriginal,
         descuento: descuentoValido,
         precioFinal: Math.round(precioFinal)
     };
 }
-
-
    // funcion para parsear csv a texto desde una url de google sheet 
-  
 function parseCSV(csvText) {
     const rows = [];
-
     let row = [];
     let field = "";
     let inQuotes = false;
-
     for (let i = 0; i < csvText.length; i++) {
         const char = csvText[i];
         const nextChar = csvText[i + 1];
-
         // 1. Procesar comillas
         if (char === '"') {
-
-            // Comilla doble escapada: ""
+          // Comilla doble escapada: ""
             if (inQuotes && nextChar === '"') {
                 field += '"';
                 i++;
             } else {
                 inQuotes = !inQuotes;
             }
-
         }
-
         // 2. Separador de columnas
         else if (char === "," && !inQuotes) {
             row.push(field);
             field = "";
         }
-
         // 3. Separador de filas
         else if ((char === "\n" || char === "\r") && !inQuotes) {
             row.push(field);
             rows.push(row);
-
             row = [];
             field = "";
-
             // Evitar procesar dos veces CRLF
             if (char === "\r" && nextChar === "\n") {
                 i++;
             }
         }
-
         // 4. Cualquier otro carácter
         else {
             field += char;
         }
     }
-
     // Comprobar si quedaron comillas sin cerrar
     if (inQuotes) {
         throw new Error("El CSV contiene comillas sin cerrar");
     }
-
     // Guardar el último campo y la última fila
     if (field !== "" || row.length > 0) {
         row.push(field);
         rows.push(row);
     }
-
     // Eliminar filas completamente vacías
     const validRows = rows.filter(r =>
         r.some(value => value.trim() !== "")
     );
-
     if (validRows.length < 2) {
         throw new Error("El CSV no contiene productos");
     }
-
     // Primera fila: nombres de las columnas
     const headers = validRows.shift().map((header, index) => {
         let value = header.trim();
-
         // Eliminar BOM de la primera columna
         if (index === 0) {
             value = value.replace(/^\uFEFF/, "");
         }
-
         return value;
     });
-
     // Comprobar encabezados
     if (headers.some(header => header === "")) {
         throw new Error("Hay encabezados vacíos en el CSV");
     }
-
     if (new Set(headers).size !== headers.length) {
         throw new Error("Hay encabezados duplicados en el CSV");
     }
-
     // Convertir las filas en objetos
     return validRows.map(row => {
         const product = {};
-
         headers.forEach((header, index) => {
             product[header] = (row[index] ?? "").trim();
         });
-
         return product;
     });
 }
-
-
 async function cargarCSV(url) {
     try {
         const controller = new AbortController();
@@ -390,26 +328,17 @@ async function cargarCSV(url) {
                 `Error HTTP: ${respuesta.status}`
             );
         }
-
         const contenidoCSV = await respuesta.text();
-
         const productos = parseCSV(contenidoCSV);
-
-
         return productos;
-
     } catch (error) {
         console.error("Error al cargar el catálogo:", error);
         throw error;  
     }
 }
-  
-
     /* ================= CATÁLOGO (se carga desde Google Sheets) ================= */
     let PRODUCTOS = [];
-
     const CATALOGO_LOTE = 8;   // cuántos productos se muestran por tanda
-
     const state = {
       filter: "Todos",
       cart: {},
@@ -418,10 +347,8 @@ async function cargarCSV(url) {
       catalogo: "cargando",
       visibles: CATALOGO_LOTE   // cuántos productos están cargados en pantalla
     };
-
     const $ = (sel) => document.querySelector(sel);
     const fmt = (n) => "$" + Math.round(n).toLocaleString("es-UY");
-
     function getActiveColor(p) {
       if (!p.colores || p.colores.length === 0) return null;
       if (!state.selectedColor[p.id]) {
@@ -429,11 +356,9 @@ async function cargarCSV(url) {
       }
       return state.selectedColor[p.id];
     }
-
     function cartKey(prodId, colorName) {
       return colorName ? `${prodId}::${colorName}` : `${prodId}`;
     }
-
     function getProductVariantSummary(p) {
       if (!p.colores || p.colores.length === 0) return [];
       const list = [];
@@ -443,7 +368,6 @@ async function cargarCSV(url) {
       }
       return list;
     }
-
    function initHeroText() {
         const wholesaleDiscount = Math.round(CONFIG.DESCUENTO_MAYORISTA * 100);
         const transferDiscount = Math.round(CONFIG.DESCUENTO_TRANSFERENCIA * 100);
@@ -451,29 +375,23 @@ async function cargarCSV(url) {
         const heroWholesale = $("#heroWholesale");
         const heroWholesaleDesc = $("#heroWholesaleDesc");
         const heroTransfer = $("#heroTransfer");
-
         if (heroWholesale) {
             heroWholesale.textContent = `${wholesaleDiscount}% OFF`;
         }
-
         if (heroWholesaleDesc) {
             heroWholesaleDesc.textContent =
                 `Llevando ${CONFIG.MINIMO_MAYORISTA} o más unidades surtidas.`;
         }
-
         if (heroTransfer) {
             heroTransfer.textContent = `+${transferDiscount}% OFF EXTRA`;
         }
     }
-
         function catalogMessageHTML() {
       if (state.catalogo === "cargando") {
         return `<div class="catalog-message" role="status"><p>Cargando catálogo…</p></div>`;
       }
-
       const texto = "Hola Un Sapito! No pude ver el catálogo en la web. ¿Me ayudás con mi pedido?";
       const wa = `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(texto)}`;
-
       return `
         <div class="catalog-message catalog-message--error" role="alert">
           <h3>Catálogo no disponible por el momento</h3>
@@ -485,50 +403,38 @@ async function cargarCSV(url) {
         </div>
       `;
     }
-
     function renderCatalog(desde = 0) {
       const grid = $("#catalogGrid");
       // Mientras carga o si falló, se muestra un mensaje (nunca productos de prueba)
       $("#filters").style.display = state.catalogo === "listo" ? "" : "none";
-
-      if (state.catalogo !== "listo") {
-       
+      if (state.catalogo !== "listo") {   
         grid.innerHTML = catalogMessageHTML();
         actualizarSentinelCatalogo(0);
         return;
       }
-
       const items = state.filter === "Todos"
         ? PRODUCTOS
         : PRODUCTOS.filter(p => p.cat === state.filter);
-
       const lote = items.slice(desde, state.visibles);
-
       const html = lote.map(p => {
-
         const precios = calcularPrecioProducto(p);
-
         const precioOriginal = precios.precioOriginal;
         const descuento = precios.descuento;
         const precioFinal = precios.precioFinal;
-
         const wholesaleUnit = precioFinal * (1 - CONFIG.DESCUENTO_MAYORISTA);
-
         const activeColor = getActiveColor(p);
         const colorObj = activeColor ? p.colores.find(c => c.nombre === activeColor) : null;
         const currentQty = state.cart[cartKey(p.id, activeColor)] || 0;
         const variantSummary = getProductVariantSummary(p);
-
         const media = `
           <img
-              src="${p.img || 'img/logo_un_sapito.svg'}"
+              src="${p.img || 'img/logo_un_sapito.webp'}"
               alt="${p.nombre} ${p.spec} de la categoría ${p.cat} en Un Sapito Uruguay"
               loading="lazy"
-              onerror="this.onerror=null; this.src='img/logo_un_sapito.svg'; this.classList.add('logo-fallback');"
+              onerror="this.onerror=null; this.src='img/logo_un_sapito.webp'; this.classList.add('logo-fallback');"
               decoding="async"
               />
       `;
-
         const colorBlock = (p.colores && p.colores.length > 0)
           ? `
             <div class="color-block">
@@ -556,15 +462,13 @@ async function cargarCSV(url) {
             </div>
           `
           : "";
-
         return `
           <article class="product-card reveal visible" aria-label="${p.nombre}">
             <div class="product-media" data-detail="${p.id}">
               ${media}
               <span class="tag-spec">${p.spec}</span>
               ${descuento > 0 ? 
-              `<span class="tag-offer">OFERTA ${descuento}%</span>` : ""}
-              
+              `<span class="tag-offer">OFERTA ${descuento}%</span>` : ""}  
             </div>
             <div class="product-body">
               <div class="product-cat">${p.cat}</div>
@@ -601,48 +505,35 @@ async function cargarCSV(url) {
       actualizarSentinelCatalogo(items.length);
     }
       /* ================= CARGA PROGRESIVA DEL CATÁLOGO (lazy loading) ================= */
-
   function productosDelFiltro() {
     return state.filter === "Todos"
       ? PRODUCTOS
       : PRODUCTOS.filter(p => p.cat === state.filter);
   }
-
   function cargarMasProductos() {
     if (state.catalogo !== "listo") return;
-
     const total = productosDelFiltro().length;
-
     if (state.visibles >= total) return;
-
     const desde = state.visibles;
     state.visibles += CATALOGO_LOTE;
-
     renderCatalog(desde);
   }
-
   // Se activa cuando el usuario se acerca al final de la lista (400 px antes)
   const catalogoObserver = ("IntersectionObserver" in window)
     ? new IntersectionObserver((entries) => {
         if (entries.some(entry => entry.isIntersecting)) cargarMasProductos();
       }, { rootMargin: "400px 0px" })
     : null;
-
   function actualizarSentinelCatalogo(total) {
     const more = $("#catalogMore");
-
     if (!more) return;
-
     const quedan = state.catalogo === "listo" && state.visibles < total;
-
     more.hidden = !quedan;
-
     if (catalogoObserver) {
       catalogoObserver.unobserve(more);
       if (quedan) catalogoObserver.observe(more);   // vuelve a medir tras cada tanda
     }
   }
-    
   function calcTotals() {
       let units = 0;
       let subtotal = 0;
@@ -690,21 +581,15 @@ async function cargarCSV(url) {
               }
           }
       }
-
       const isWholesale = units >= CONFIG.MINIMO_MAYORISTA;
-
       const wholesaleDisc = isWholesale
           ? subtotal * CONFIG.DESCUENTO_MAYORISTA
           : 0;
-
       const afterWholesale = subtotal - wholesaleDisc;
-
       const transferDisc = state.payment === "transferencia"
           ? afterWholesale * CONFIG.DESCUENTO_TRANSFERENCIA
           : 0;
-
       const total = afterWholesale - transferDisc;
-
       return {
           units,
           lines,
@@ -715,8 +600,6 @@ async function cargarCSV(url) {
           total
       };
   }
-
-
     function updateCartBar() {
       const t = calcTotals();
       $("#barCount").textContent = `${t.units} ${t.units === 1 ? "unidad" : "unidades"}`;
@@ -731,18 +614,65 @@ async function cargarCSV(url) {
         $("#barProgress").textContent = "¡Descuento mayorista activado! Podés sumar 5% OFF extra por transferencia.";
       }
     }
+    const MODAL_FOCUSABLE_SELECTOR =
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    let modalOpener = null;
+    let previousModalBodyOverflow = "";
 
+    function getFocusableElements(container) {
+      return Array.from(container.querySelectorAll(MODAL_FOCUSABLE_SELECTOR))
+        .filter(element => !element.hidden && element.getClientRects().length > 0);
+    }
     function openModal(id) {
-      $(id).classList.add("open");
+      const modal = $(id);
+      if (!modal) return;
+      modalOpener = document.activeElement;
+      previousModalBodyOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      modal.querySelector("[data-close]")?.focus();
     }
       $("#btnOpenWithdrawal").addEventListener("click", () => {
         openModal("#modalWithdrawal");
       });
-
     function closeAllModals() {
-      document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
-    }
+      document.querySelectorAll(".modal-backdrop.open").forEach(modal => {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+      });
+      document.body.style.overflow = previousModalBodyOverflow;
 
+      if (modalOpener?.isConnected) {
+        modalOpener.focus();
+      }
+      modalOpener = null;
+    }
+    document.addEventListener("keydown", event => {
+      const modal = document.querySelector(".modal-backdrop.open");
+      if (!modal) return;
+
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeAllModals();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const focusable = getFocusableElements(modal);
+      if (!focusable.length) {
+        event.preventDefault();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
     function openProductModal(prodId) {
       const p = PRODUCTOS.find(x => String(x.id) === String(prodId));
       if (!p) return;
@@ -750,8 +680,7 @@ async function cargarCSV(url) {
     const precioOriginal = precios.precioOriginal;
     const descuento = precios.descuento;
     const precioFinal = precios.precioFinal;
-    const wholesaleUnit = precioFinal * (1 - CONFIG.DESCUENTO_MAYORISTA);
-          
+    const wholesaleUnit = precioFinal * (1 - CONFIG.DESCUENTO_MAYORISTA);   
       const activeColor = getActiveColor(p);
       const modalColorBlock = (p.colores && p.colores.length > 0)
         ? `
@@ -777,7 +706,6 @@ async function cargarCSV(url) {
           </div>
         `
         : "";
-
       $("#mpTitle").textContent = p.nombre;
       $("#mpBody").innerHTML = `
         <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:10px;">
@@ -810,7 +738,6 @@ async function cargarCSV(url) {
           ${activeColor ? `Sumar 1 unidad (${activeColor})` : "Sumar 1 unidad al pedido"}
         </button>
       `;
-
       const mpSwatches = $("#mpSwatches");
       if (mpSwatches) {
         mpSwatches.onclick = (e) => {
@@ -825,7 +752,6 @@ async function cargarCSV(url) {
           renderCatalog();
         };
       }
-
       $("#btnAddFromModal").onclick = () => {
         const chosenColor = getActiveColor(p);
         const key = cartKey(p.id, chosenColor);
@@ -836,7 +762,6 @@ async function cargarCSV(url) {
       };
       openModal("#modalProduct");
     }
-
     function renderSummaryModal() {
       const t = calcTotals();
       $("#summaryList").innerHTML = t.lines.map(l => `
@@ -858,7 +783,6 @@ async function cargarCSV(url) {
       rows += `<div class="totals-row final"><span>Total a pagar:</span><span>${fmt(t.total)}</span></div>`;
       $("#totalsBox").innerHTML = rows;
     }
-
     function buildOrderMessage() {
       const t = calcTotals();
       if (t.units === 0) return "";
@@ -876,7 +800,6 @@ async function cargarCSV(url) {
         .map(l => {
           const precios = calcularPrecioProducto(l);
           const detalleColor = l.color ? ` - Color: ${l.color}` : "";
-
           return [
             `• ${l.qty}x ${l.nombre} | SKU: ${l.id}${detalleColor} (${l.spec})`,
             `  Precio unitario: ${fmt(precios.precioFinal)}`,
@@ -903,14 +826,12 @@ async function cargarCSV(url) {
         closingByPay[state.payment]
       ].join("\n");
     }
-
     function sendWhatsApp() {
       const msg = buildOrderMessage();
       if (!msg) return;
       const url = `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(msg)}`;
       window.open(url, "_blank", "noopener,noreferrer");
     }
-
     async function copyOrderMessage() {
       const msg = buildOrderMessage();
       if (!msg) return;
@@ -923,7 +844,6 @@ async function cargarCSV(url) {
         alert(msg);
       }
     }
-
     /* ================= EVENTOS ================= */
     document.addEventListener("click", (e) => {
       if (e.target.closest("[data-select-color]")) {
@@ -931,7 +851,6 @@ async function cargarCSV(url) {
         const id = btn.dataset.selectColor;
         state.selectedColor[id] = btn.dataset.color;
         renderCatalog();
-
         updateCartBar();
         renderSummaryModal();
       } else if (e.target.matches("[data-add]")) {
@@ -970,7 +889,6 @@ async function cargarCSV(url) {
         closeAllModals();
       }
     });
-
     $("#filters").addEventListener("click", (e) => {
       if (!e.target.matches(".filter-btn")) return;
       document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
@@ -980,7 +898,6 @@ async function cargarCSV(url) {
       state.visibles = CATALOGO_LOTE;
       renderCatalog();
     });
-
     $("#payOptions").addEventListener("click", (e) => {
       const opt = e.target.closest(".pay-option");
       if (!opt) return;
@@ -991,7 +908,6 @@ async function cargarCSV(url) {
       renderSummaryModal();
       updateCartBar();
     });
-
     /* ================= INTERSECTION OBSERVER ================= */
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -1001,67 +917,51 @@ async function cargarCSV(url) {
         }
       });
     }, { threshold: 0.1 });
-
     document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-
         async function iniciarCatalogo() {
           state.catalogo = "cargando";
           renderCatalog();
-
           try {
               const filas = await cargarCSV(URL_CATALOGO);
-
               const productosWeb = adaptarProductos(filas);
-
               if (productosWeb.length === 0) {
                   throw new Error("No hay productos activos en Google Sheets");
               }
-
               PRODUCTOS = productosWeb;
               state.catalogo = "listo";
-
           } catch (error) {
-
               console.error("Catálogo no disponible:", error);
-
               PRODUCTOS = [];
-              state.catalogo = "error";
-              
+              state.catalogo = "error"; 
           }
           renderCategoryFilters();
           initHeroText();
           renderCatalog();
           updateCartBar();
       }
-
       iniciarCatalogo();
       /* ================= BOTÓN DE ARREPENTIMIENTO → CORREO ================= */
       const ARREPENTIMIENTO = {
         EMAIL: "unsapito.uy@gmail.com",   // correo que recibe las solicitudes
         WEB3FORMS_KEY: ""             // access key de web3forms.com (vacía = se abre el correo del cliente)
       };
-
       const formWithdrawal = $("#formWithdrawal");
-
       if (formWithdrawal) {
         const statusBox = $("#withdrawalStatus");
         const submitBtn = formWithdrawal.querySelector('button[type="submit"]');
         const submitLabel = submitBtn.textContent;
-
         function showWithdrawalStatus(text, type) {
           statusBox.textContent = text;
           statusBox.className = "withdrawal-status withdrawal-status--" + type;
           statusBox.hidden = false;
           statusBox.scrollIntoView({ block: "nearest", behavior: "smooth" });
         }
-
         function newWithdrawalCode(date) {
           const pad = n => String(n).padStart(2, "0");
           const stamp = date.getFullYear() + pad(date.getMonth() + 1) + pad(date.getDate());
           const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
           return `ARR-${stamp}-${rand}`;
         }
-
         function openMailClient(subject, body) {
           const link = document.createElement("a");
           link.href =
@@ -1072,7 +972,6 @@ async function cargarCSV(url) {
           link.click();
           link.remove();
         }
-
         async function sendWithdrawalByForm(subject, body, nombre, email) {
           const payload = {
             access_key: ARREPENTIMIENTO.WEB3FORMS_KEY,
@@ -1081,39 +980,28 @@ async function cargarCSV(url) {
             name: nombre,
             message: body
           };
-
           if (email) payload.email = email; // queda como "responder a"
-
           const res = await fetch("https://api.web3forms.com/submit", {
             method: "POST",
             headers: { "Content-Type": "application/json", "Accept": "application/json" },
             body: JSON.stringify(payload)
           });
-
           const json = await res.json().catch(() => ({}));
-
           if (!res.ok || !json.success) {
             throw new Error(json.message || "HTTP " + res.status);
           }
         }
-
         formWithdrawal.addEventListener("submit", async (e) => {
           e.preventDefault();
-
           const data = new FormData(formWithdrawal);
-
           // Trampa anti-spam: los humanos no ven este campo
           if (data.get("botcheck")) return;
-
           const field = (name, fallback = "") => (data.get(name) || "").toString().trim() || fallback;
-
           const ahora = new Date();
           const codigo = newWithdrawalCode(ahora);
           const nombre = field("name");
           const email = field("email");
-
           const subject = `Solicitud de arrepentimiento ${codigo} - ${nombre}`;
-
           const body = [
             "SOLICITUD DE ARREPENTIMIENTO (art. 16, Ley N.º 17.250, texto dado por la Ley N.º 20.531)",
             `Código de constancia: ${codigo}`,
@@ -1131,55 +1019,39 @@ async function cargarCSV(url) {
 
           submitBtn.disabled = true;
           submitBtn.textContent = "Enviando...";
-
           try {
             if (!ARREPENTIMIENTO.WEB3FORMS_KEY) {
               throw new Error("Servicio de envío no configurado");
             }
-
             await sendWithdrawalByForm(subject, body, nombre, email);
-
             showWithdrawalStatus(
               `Recibimos tu solicitud.\nTu código de constancia es ${codigo}. ` +
               "Guardalo o sacá una captura de pantalla.\n" +
               "Nos vamos a comunicar con vos por los datos de contacto que indicaste.",
               "ok"
             );
-
             formWithdrawal.reset();
-
           } catch (error) {
             console.warn("Envío automático no disponible, se usa el correo del cliente:", error);
-
             showWithdrawalStatus(
               "Se abrirá tu aplicación de correo con el mensaje listo. " +
               `Enviala para dejar constancia (código ${codigo}).\n` +
               `Si no se abre, escribinos a ${ARREPENTIMIENTO.EMAIL} indicando ese código.`,
               "warn"
             );
-
             openMailClient(subject, body);
-
           } finally {
             submitBtn.disabled = false;
             submitBtn.textContent = submitLabel;
           }
         });
       }
-
-
-  
-
-
-
 (() => {
   // Año automático
   const year = document.getElementById("footerYear");
-
   if (year) {
     year.textContent = new Date().getFullYear();
   }
-
   // Referencias a los modales
   const modalByName = {
     about: document.getElementById("footerModalAbout"),
@@ -1188,45 +1060,32 @@ async function cargarCSV(url) {
     cookies: document.getElementById("footerModalCookies"),
     contact: document.getElementById("footerModalContact")
   };
-
   let previouslyFocused = null;
   let previousBodyOverflow = "";
-
   // Abrir modal
   function openModal(modal) {
     if (!modal) return;
-
     const alreadyOpen = document.querySelector(".footer-modal.is-open");
-
     if (alreadyOpen && alreadyOpen !== modal) {
       closeModal(alreadyOpen, false);
     }
-
     previouslyFocused = document.activeElement;
     previousBodyOverflow = document.body.style.overflow;
-
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
-
     document.body.style.overflow = "hidden";
-
     modal.querySelector("[data-footer-close]")?.focus();
   }
-
   // Cerrar modal
   function closeModal(modal, restoreFocus = true) {
     if (!modal) return;
-
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
-
     document.body.style.overflow = previousBodyOverflow;
-
     if (restoreFocus) {
       previouslyFocused?.focus();
     }
   }
-
   // Botones que abren los modales
   document.querySelectorAll("[data-footer-open]").forEach(button => {
     button.addEventListener("click", () => {
@@ -1234,134 +1093,117 @@ async function cargarCSV(url) {
       openModal(modal);
     });
   });
-
   // Botones para cerrar y clic fuera del modal
   document.querySelectorAll(".footer-modal").forEach(modal => {
-
     modal.querySelectorAll("[data-footer-close]").forEach(button => {
       button.addEventListener("click", () => {
         closeModal(modal);
       });
     });
-
+    modal.addEventListener("keydown", event => {
+      if (event.key !== "Tab") return;
+      const focusable = getFocusableElements(modal);
+      if (!focusable.length) {
+        event.preventDefault();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
     modal.addEventListener("click", event => {
       if (event.target === modal) {
         closeModal(modal);
       }
     });
-
   });
-
   // Enlaces sociales pendientes de configurar
   document.querySelectorAll("[data-demo-social]").forEach(link => {
     link.addEventListener("click", event => {
       event.preventDefault();
-
       const modal = modalByName.about;
       const note = modal?.querySelector(".footer-demo-note");
-
       if (note) {
         note.textContent =
           "Enlace de red social de prueba: agregar aquí la URL oficial de la cuenta antes de publicar.";
       }
-
       openModal(modal);
     });
   });
-
   // Cerrar con Escape
   document.addEventListener("keydown", event => {
     if (event.key !== "Escape") return;
-
     const openModalElement = document.querySelector(".footer-modal.is-open");
-
     if (openModalElement) {
       closeModal(openModalElement);
     }
   });
-
 })();
-
 /* =========================================
    GESTOR DE COOKIES - UN SAPITO
 ========================================= */
-
 (() => {
   "use strict";
-
   // =====================================
   // CONFIGURACIÓN  (completar con tus IDs)
   // =====================================
-
   const META_PIXEL_ID = "";   // Ej: "123456789012345"  (vacío = no se carga)
   const GA4_ID = "";          // Ej: "G-XXXXXXXXXX"      (vacío = no se carga)
-
   const STORAGE_KEY = "unsapito_cookie_consent";
   const CONSENT_VERSION = 1;
   const CONSENT_MAX_AGE_DAYS = 200; // pasado este tiempo se vuelve a preguntar
-
   const modal = document.getElementById("cookieConsent");
-
   if (!modal) return;
-
   const dialog = modal.querySelector(".cookie-consent__dialog");
-
   const mainView = document.getElementById("cookieMainView");
   const preferencesView = document.getElementById("cookiePreferencesView");
-
   const analyticsInput = document.getElementById("cookieAnalytics");
   const marketingInput = document.getElementById("cookieMarketing");
-
   const acceptButton = document.getElementById("cookieAcceptAll");
   const rejectButton = document.getElementById("cookieReject");
   const configureButton = document.getElementById("cookieConfigure");
   const backButton = document.getElementById("cookieBack");
   const saveButton = document.getElementById("cookieSavePreferences");
-
   const policyLink = modal.querySelector("[data-cookie-policy]");
   const policyModal = document.getElementById("footerModalPrivacy");
-
   let previousFocus = null;
   let reopenAfterPolicy = false;
-
   // =====================================
   // UTILIDADES DE COOKIES
   // =====================================
-
   function setCookie(name, value, days) {
     const secure = location.protocol === "https:" ? "; Secure" : "";
-
     document.cookie =
       name + "=" + encodeURIComponent(value) +
       "; max-age=" + (days * 24 * 60 * 60) +
       "; path=/; SameSite=Lax" + secure;
   }
-
   function readCookie(name) {
     const match = document.cookie
       .split("; ")
       .find(row => row.startsWith(name + "="));
-
     return match ? decodeURIComponent(match.slice(name.length + 1)) : null;
   }
-
   function deleteCookie(name) {
     const host = location.hostname;
     const parts = host.split(".");
     const domains = [undefined, host, "." + host];
-
     // También intenta con el dominio padre (ej: .unsapito.com)
     if (parts.length > 2) {
       domains.push("." + parts.slice(-2).join("."));
     }
-
     domains.forEach(domain => {
       document.cookie =
         name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" +
         (domain ? "; domain=" + domain : "");
     });
   }
-
   function deleteCookiesWhere(testFn) {
     document.cookie
       .split("; ")
@@ -1369,14 +1211,11 @@ async function cargarCSV(url) {
       .filter(testFn)
       .forEach(deleteCookie);
   }
-
   // =====================================
   // LEER CONSENTIMIENTO GUARDADO
   // =====================================
-
   function getConsent() {
     let raw = readCookie(STORAGE_KEY);
-
     if (!raw) {
       try {
         raw = localStorage.getItem(STORAGE_KEY);
@@ -1384,12 +1223,9 @@ async function cargarCSV(url) {
         raw = null;
       }
     }
-
     if (!raw) return null;
-
     try {
       const consent = JSON.parse(raw);
-
       if (
         consent.version !== CONSENT_VERSION ||
         typeof consent.analytics !== "boolean" ||
@@ -1397,28 +1233,21 @@ async function cargarCSV(url) {
       ) {
         return null;
       }
-
       const ageMs = Date.now() - new Date(consent.updatedAt).getTime();
-
       if (!(ageMs >= 0) || ageMs > CONSENT_MAX_AGE_DAYS * 24 * 60 * 60 * 1000) {
         return null;
       }
-
       return consent;
-
     } catch (error) {
       console.warn("No se pudo leer el consentimiento:", error);
       return null;
     }
   }
-
   // =====================================
   // GUARDAR CONSENTIMIENTO
   // =====================================
-
   function saveConsent(analytics, marketing) {
     const previous = getConsent();
-
     const consent = {
       version: CONSENT_VERSION,
       necessary: true,
@@ -1426,17 +1255,14 @@ async function cargarCSV(url) {
       marketing: Boolean(marketing),
       updatedAt: new Date().toISOString()
     };
-
     const serialized = JSON.stringify(consent);
     let stored = false;
-
     try {
       setCookie(STORAGE_KEY, serialized, CONSENT_MAX_AGE_DAYS);
       stored = readCookie(STORAGE_KEY) !== null;
     } catch (error) {
       console.warn("No se pudo guardar la cookie de consentimiento:", error);
     }
-
     try {
       localStorage.setItem(STORAGE_KEY, serialized);
       stored = true;
@@ -1451,20 +1277,16 @@ async function cargarCSV(url) {
     // Siempre se aplica y se cierra: el visitante nunca queda atrapado.
     applyConsent(consent, previous);
     closeModal();
-
     return stored;
   }
-
   // =====================================
   // CARGA / BLOQUEO DE SCRIPTS
   // =====================================
-
   let metaPixelLoaded = false;
   let ga4Loaded = false;
 
   function loadMetaPixel() {
     if (!META_PIXEL_ID || metaPixelLoaded) return;
-
     metaPixelLoaded = true;
 
     if (!window.fbq) {
@@ -1776,3 +1598,6 @@ async function cargarCSV(url) {
     if (mediaEl) resetZoom(mediaEl);
   }, true);
 })();
+
+
+// Fin del script.js
