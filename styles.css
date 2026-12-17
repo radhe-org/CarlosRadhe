@@ -53,7 +53,7 @@
       border-bottom: 1px solid var(--border);
     }
     .header-inner {
-      max-width: 1120px;
+      max-width: 1560px;
       margin: 0 auto;
       padding: 10px 16px;
       display: flex;
@@ -146,7 +146,7 @@
     .btn-outline:hover { background: var(--brand-soft); }
     /* Contenedor general */
     .container {
-      max-width: 1120px;
+      max-width: 1560px;
       margin: 0 auto;
       padding: 20px 16px;
     }
@@ -155,9 +155,65 @@
       background: #FFFFFF;
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 24px 20px;
+      padding: clamp(24px, 4vw, 42px);
       box-shadow: var(--shadow);
       margin-bottom: 22px;
+    }
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+      align-items: center;
+      gap: clamp(24px, 5vw, 64px);
+    }
+    .hero-content { min-width: 0; }
+    .hero-visual {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      align-items: center;
+      min-height: 420px;
+    }
+    .hero-photo-space {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 410px;
+      aspect-ratio: 0.8;
+      justify-self: center;
+      overflow: hidden;
+      border: 8px solid #FFFFFF;
+      border-radius: 28px 112px 28px 28px;
+      background: #F0EFEC;
+      box-shadow: 0 24px 60px rgba(48, 41, 30, 0.15);
+    }
+    .hero-photo-space img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 3%;
+      right: 5%;
+      width: 180px;
+      height: 150px;
+      border-radius: 39% 61% 61% 39% / 38% 30% 70% 62%;
+      background: #F7B66F;
+      transform: rotate(14deg);
+    }
+    .hero-visual::after {
+      content: "";
+      position: absolute;
+      bottom: 2%;
+      left: 1%;
+      width: 108px;
+      aspect-ratio: 1;
+      border: 1px solid rgba(224, 102, 12, 0.38);
+      border-radius: 50%;
+      box-shadow: 0 0 0 8px rgba(224, 102, 12, 0.1);
     }
     .hero-badge {
       display: inline-block;
@@ -183,21 +239,33 @@
       margin-bottom: 18px;
     }
     .rules-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 0 0 60%;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-offers {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      position: relative;
+      isolation: isolate;
     }
     .rule-card {
       border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
+      border-radius: 16px;
+      padding: 16px 18px;
       background: var(--bg-soft);
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      width:110%;
     }
     .rule-card:hover {
       transform: translateY(-2px);
       border-color: var(--brand-dark);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
     }
     .rule-card.highlight {
       background: var(--offer-soft);
@@ -217,7 +285,7 @@
     .rule-card.highlight .rule-kicker { color: var(--offer-dark); }
     .rule-card.transfer .rule-kicker { color: var(--brand-dark); }
     .rule-value {
-      font-size: 1.4rem;
+      font-size: clamp(1.25rem, 2vw, 1.5rem);
       font-weight: 900;
       color: var(--brand-dark);
       margin: 2px 0;
@@ -226,6 +294,20 @@
     .rule-desc {
       font-size: 0.84rem;
       color: var(--text-muted);
+    }
+    @media (max-width: 1000px) {
+      .hero-offers { display: block; }
+      .scene-box { display: none; }
+      .rules-grid { width: 100%; }
+      .rule-card { width: 100%; }
+    }
+    @media (max-width: 760px) {
+      .hero-layout {
+        grid-template-columns: 1fr;
+      }
+      .hero-visual {
+        display: none;
+      }
     }
     /* Filtros */
     .filters {
@@ -254,11 +336,12 @@
       color: #FFFFFF;
       border-color: var(--brand-dark);
     }
+    
     /* Grilla de productos */
     .catalog-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 10px;
     }
     .product-card {
       background: #FFFFFF;
@@ -611,14 +694,20 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
       background: #FFFFFF;
       width: 100%;
+      min-width: 0;
       max-width: 520px;
-      max-height: 90vh;
+      max-height: calc(100vh - 32px);
+      max-height: calc(100dvh - 32px);
       overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
       border-radius: 18px;
       padding: 20px;
       position: relative;
@@ -819,7 +908,7 @@
   color: #fff;
 }
 .footer-container {
-  width: min(1120px, 100%);
+  width: min(1560px, 100%);
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1.15fr 1.25fr 1fr 1fr;
@@ -916,7 +1005,7 @@
   font-weight: 800;
 }
 .footer-bottom {
-  width: min(1120px, 100%);
+  width: min(1560px, 100%);
   margin: 30px auto 0;
   padding: 16px 0 20px;
   border-top: 1px solid rgb(255 255 255 / 25%);
@@ -939,6 +1028,8 @@
   justify-content: center;
   padding: 20px;
   background: rgb(15 23 42 / 65%);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .footer-modal.is-open {
   display: flex;
@@ -946,8 +1037,12 @@
 .footer-modal__panel {
   position: relative;
   width: min(620px, 100%);
-  max-height: min(84vh, 760px);
+  min-width: 0;
+  max-height: min(calc(100vh - 40px), 760px);
+  max-height: min(calc(100dvh - 40px), 760px);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   padding: 24px;
   border: 1px solid var(--border, #E2E8F0);
   border-radius: var(--radius, 14px);
@@ -1021,8 +1116,11 @@
     padding: 12px;
   }
   .footer-modal__panel {
+    width: 100%;
+    max-width: 100%;
     padding: 19px;
-    max-height: 88vh;
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
   }
 }
    /* GESTOR DE COOKIES - UN SAPITO */
@@ -1034,6 +1132,8 @@
   align-items: center;
   justify-content: center;
   padding: 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .cookie-consent.is-visible {
   display: flex;
@@ -1048,8 +1148,12 @@
   position: relative;
   z-index: 1;
   width: min(100%, 480px);
-  max-height: 90vh;
+  min-width: 0;
+  max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   padding: 30px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -1269,7 +1373,8 @@ body.cookie-modal-open {
 
   .cookie-consent__dialog {
     width: 100%;
-    max-height: 88vh;
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
     padding: 23px 19px;
     border-radius: 16px;
   }
@@ -1427,3 +1532,147 @@ body.cookie-modal-open {
   color: var(--text-muted);
   padding: 14px 0 !important;
 }
+
+
+
+/* animacion de mate  */
+
+.scene-box {
+      position: absolute;
+      z-index: 0;
+      right: 0;
+      bottom: 0;
+      width: 34%;
+      max-width: 300px;
+      padding: 0;
+      pointer-events: none;
+    }
+
+    .mate-scene {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    /* El termo se inclina hacia la derecha sobre el mate */
+    .thermos-group {
+      transform-box: view-box;
+      transform-origin: 104px 72px;
+      animation: inclinarHaciaMate 5.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    /* Chorro de agua fluido desde el termo inclinado hacia el mate */
+    .stream-main {
+      stroke-dasharray: 24 14;
+      stroke-dashoffset: 0;
+      opacity: 0;
+      animation: correrAgua 5.4s linear infinite, mostrarChorro 5.4s ease-in-out infinite;
+    }
+
+    .stream-shine {
+      stroke-dasharray: 15 23;
+      stroke-dashoffset: 0;
+      opacity: 0;
+      animation: correrAgua 5.4s linear infinite, mostrarChorro 5.4s ease-in-out infinite;
+    }
+
+    /* Gotitas y vapor en el mate */
+    .drop-dot {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: salpicarYerba 5.4s ease-out infinite;
+    }
+
+    .drop-dot--2 {
+      animation-delay: 0.22s;
+    }
+
+    .steam-wisp {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: elevarVapor 5.4s ease-in-out infinite;
+    }
+
+    .steam-wisp--2 {
+      animation-delay: 0.35s;
+    }
+
+    @keyframes inclinarHaciaMate {
+      0%, 14% {
+        transform: translate(0px, 0px) rotate(0deg);
+      }
+      28%, 68% {
+        transform: translate(24px, -4px) rotate(38deg);
+      }
+      84%, 100% {
+        transform: translate(0px, 0px) rotate(0deg);
+      }
+    }
+
+    @keyframes mostrarChorro {
+      0%, 27% {
+        opacity: 0;
+      }
+      32%, 65% {
+        opacity: 0.95;
+      }
+      73%, 100% {
+        opacity: 0;
+      }
+    }
+
+    @keyframes correrAgua {
+      0% {
+        stroke-dashoffset: 0;
+      }
+      100% {
+        stroke-dashoffset: -114;
+      }
+    }
+
+    @keyframes salpicarYerba {
+      0%, 32% {
+        opacity: 0;
+        transform: translateY(0) scale(0.6);
+      }
+      42% {
+        opacity: 0.85;
+        transform: translateY(-6px) scale(1);
+      }
+      54%, 100% {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.65);
+      }
+    }
+
+    @keyframes elevarVapor {
+      0%, 34% {
+        opacity: 0;
+        transform: translateY(6px) scale(0.95);
+      }
+      50% {
+        opacity: 0.72;
+      }
+      76%, 100% {
+        opacity: 0;
+        transform: translateY(-15px) scale(1.05);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .thermos-group,
+      .stream-main,
+      .stream-shine,
+      .drop-dot,
+      .steam-wisp {
+        animation: none !important;
+        opacity: 1 !important;
+      }
+      .stream-main,
+      .stream-shine {
+        opacity: 0.5 !important;
+      }
+    }

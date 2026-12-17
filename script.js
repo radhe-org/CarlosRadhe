@@ -1,15 +1,144 @@
-lang="Español"
     /* ================= CONFIGURACIÓN CENTRAL ================= */
-   
-
-const CONFIG = Object.freeze({
-  MINIMO_MAYORISTA: 12,
-  DESCUENTO_MAYORISTA: 0.20,     // 20%
-  DESCUENTO_TRANSFERENCIA: 0.05, // 5% extra acumulable
-  WHATSAPP: "59899518768"
+const CONFIG_PREDETERMINADA = {
+  sitio: {
+    nombre: "Un Sapito",
+    idioma: "es-UY",
+    moneda: "UYU",
+    simboloMoneda: "$"
+  },
+  catalogo: {
+    urlCsv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRBtIdnKvnB9563Hyu2bg-VeAdrlIB8gd47yoJRXNLoISEhfzEaCQ_zu9ixfDdOBIZLCtai6oo3dU9g/pub?output=csv"
+  },
+  comercio: {
+    minimoMayorista: 12,
+    descuentoMayorista: 0.20,
+    descuentoTransferencia: 0.05
+  },
+  contacto: {
+    whatsapp: "59899518768",
+    emailArrepentimiento: "unsapito.uy@gmail.com"
+  }
+};
+let CONFIG = Object.freeze({
+  MINIMO_MAYORISTA:CONFIG_PREDETERMINADA.comercio.minimoMayorista,
+  DESCUENTO_MAYORISTA: CONFIG_PREDETERMINADA.comercio.descuentoMayorista,
+  DESCUENTO_TRANSFERENCIA: CONFIG_PREDETERMINADA.comercio.descuentoTransferencia, 
+  WHATSAPP: CONFIG_PREDETERMINADA.contacto.whatsapp,
+  IDIOMA: CONFIG_PREDETERMINADA.sitio.idioma,
+  SIMBOLO_MONEDA: CONFIG_PREDETERMINADA.sitio.simboloMoneda,
+  NOMBRE_SITIO: CONFIG_PREDETERMINADA.sitio.nombre,
+  MONEDA: CONFIG_PREDETERMINADA.sitio.moneda
 });
-// URL del catálogo en Google Sheets (CSV publicado)
-    const URL_CATALOGO="https://docs.google.com/spreadsheets/d/e/2PACX-1vRBtIdnKvnB9563Hyu2bg-VeAdrlIB8gd47yoJRXNLoISEhfzEaCQ_zu9ixfDdOBIZLCtai6oo3dU9g/pub?output=csv"
+let URL_CATALOGO = CONFIG_PREDETERMINADA.catalogo.urlCsv;
+const ARREPENTIMIENTO = {
+  EMAIL: CONFIG_PREDETERMINADA.contacto.emailArrepentimiento,
+  WEB3FORMS_KEY: ""
+};
+
+function aplicarConfiguracion(datos) {
+  if (!datos || typeof datos !== "object" || Array.isArray(datos)) {
+    throw new Error("config.json debe contener un objeto JSON.");
+  }
+
+  const { sitio, catalogo, comercio, contacto } = datos;
+  if (!sitio || !catalogo || !comercio || !contacto) {
+    throw new Error("config.json debe incluir sitio, catalogo, comercio y contacto.");
+  }
+
+  const minimo = comercio.minimoMayorista;
+  const descuentoMayorista = comercio.descuentoMayorista;
+  const descuentoTransferencia = comercio.descuentoTransferencia;
+  if (!Number.isInteger(minimo) || minimo < 1) {
+    throw new Error("comercio.minimoMayorista debe ser un entero positivo.");
+  }
+  for (const [nombre, valor] of [
+    ["descuentoMayorista", descuentoMayorista],
+    ["descuentoTransferencia", descuentoTransferencia]
+  ]) {
+    if (typeof valor !== "number" || !Number.isFinite(valor) || valor < 0 || valor > 1) {
+      throw new Error(`comercio.${nombre} debe ser un número entre 0 y 1.`);
+    }
+  }
+  if (typeof contacto.whatsapp !== "string" || !/^\d{8,15}$/.test(contacto.whatsapp)) {
+    throw new Error("contacto.whatsapp debe contener entre 8 y 15 dígitos, sin espacios ni símbolos.");
+  }
+  if (
+    typeof contacto.emailArrepentimiento !== "string" ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contacto.emailArrepentimiento)
+  ) {
+    throw new Error("contacto.emailArrepentimiento debe ser un correo válido.");
+  }
+  if (
+    typeof sitio.nombre !== "string" || !sitio.nombre.trim() ||
+    typeof sitio.idioma !== "string" ||
+    typeof sitio.moneda !== "string" || !/^[A-Z]{3}$/.test(sitio.moneda) ||
+    typeof sitio.simboloMoneda !== "string" || !sitio.simboloMoneda
+  ) {
+    throw new Error("sitio debe incluir nombre, idioma, código de moneda y símbolo de moneda válidos.");
+  }
+  if (typeof catalogo.urlCsv !== "string" || !catalogo.urlCsv.trim()) {
+    throw new Error("catalogo.urlCsv debe ser una URL válida.");
+  }
+  let urlCatalogo;
+  try {
+    urlCatalogo = new URL(catalogo.urlCsv);
+  } catch (error) {
+    throw new Error("catalogo.urlCsv debe ser una URL válida.");
+  }
+  if (urlCatalogo.protocol !== "https:") {
+    throw new Error("catalogo.urlCsv debe usar HTTPS.");
+  }
+  try {
+    new Intl.NumberFormat(sitio.idioma);
+  } catch (error) {
+    throw new Error("sitio.idioma no es una configuración regional válida.");
+  }
+
+  CONFIG = Object.freeze({
+    MINIMO_MAYORISTA: minimo,
+    DESCUENTO_MAYORISTA: descuentoMayorista,
+    DESCUENTO_TRANSFERENCIA: descuentoTransferencia,
+    WHATSAPP: contacto.whatsapp,
+    IDIOMA: sitio.idioma,
+    SIMBOLO_MONEDA: sitio.simboloMoneda,
+    NOMBRE_SITIO: sitio.nombre.trim(),
+    MONEDA: sitio.moneda
+  });
+  URL_CATALOGO = urlCatalogo.href;
+  ARREPENTIMIENTO.EMAIL = contacto.emailArrepentimiento;
+  document.title = `${CONFIG.NOMBRE_SITIO} | Termos, Mates, Botellas y Calderas en Uruguay`;
+  const brandTitle = document.querySelector(".brand-title");
+  if (brandTitle) brandTitle.textContent = CONFIG.NOMBRE_SITIO;
+  const whatsappDisplay = CONFIG.WHATSAPP.startsWith("598")
+    ? `0${CONFIG.WHATSAPP.slice(3)}`
+    : CONFIG.WHATSAPP;
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(link => {
+    link.href = `https://wa.me/${CONFIG.WHATSAPP}`;
+    if (!link.hasAttribute("aria-label")) link.textContent = whatsappDisplay;
+  });
+}
+
+async function cargarConfiguracion() {
+  let respuesta;
+  try {
+    respuesta = await fetch("./config.json", { cache: "no-store" });
+  } catch (error) {
+    if (window.location.protocol === "file:") {
+      console.warn(
+        "No se pudo leer config.json desde file://. Se usan valores predeterminados; " +
+        "abrí el sitio mediante un servidor local para probar cambios de configuración.",
+        error
+      );
+      return;
+    }
+    throw error;
+  }
+  if (!respuesta.ok) {
+    throw new Error(`No se pudo cargar config.json: HTTP ${respuesta.status}.`);
+  }
+  aplicarConfiguracion(await respuesta.json());
+}
+
     const SURTIDO = {
       nombre: "Surtido",
       bg: "conic-gradient(#1E293B 0deg 90deg, #9ed949 90deg 180deg, #e0660c 180deg 270deg, #2563EB 270deg 360deg)"
@@ -348,7 +477,7 @@ async function cargarCSV(url) {
       visibles: CATALOGO_LOTE   // cuántos productos están cargados en pantalla
     };
     const $ = (sel) => document.querySelector(sel);
-    const fmt = (n) => "$" + Math.round(n).toLocaleString("es-UY");
+    const fmt = (n) => CONFIG.SIMBOLO_MONEDA + Math.round(n).toLocaleString(CONFIG.IDIOMA);
     function getActiveColor(p) {
       if (!p.colores || p.colores.length === 0) return null;
       if (!state.selectedColor[p.id]) {
@@ -815,10 +944,10 @@ async function cargarCSV(url) {
         `Unidades totales: ${t.units}`,
           `Subtotal: ${fmt(t.subtotal)}`,
           ...(t.isWholesale
-              ? [`Descuento mayorista (20%): -${fmt(t.wholesaleDisc)}`]
+              ? [`Descuento mayorista (${Math.round(CONFIG.DESCUENTO_MAYORISTA * 100)}%): -${fmt(t.wholesaleDisc)}`]
               : []),
           ...(t.transferDisc > 0
-              ? [`Descuento transferencia (5%): -${fmt(t.transferDisc)}`]
+              ? [`Descuento transferencia (${Math.round(CONFIG.DESCUENTO_TRANSFERENCIA * 100)}%): -${fmt(t.transferDisc)}`]
               : []),
           `Medio de pago elegido: ${payLabels[state.payment]}`,
           `TOTAL A PAGAR: ${fmt(t.total)}`,
@@ -922,6 +1051,7 @@ async function cargarCSV(url) {
           state.catalogo = "cargando";
           renderCatalog();
           try {
+              await cargarConfiguracion();
               const filas = await cargarCSV(URL_CATALOGO);
               const productosWeb = adaptarProductos(filas);
               if (productosWeb.length === 0) {
@@ -941,10 +1071,6 @@ async function cargarCSV(url) {
       }
       iniciarCatalogo();
       /* ================= BOTÓN DE ARREPENTIMIENTO → CORREO ================= */
-      const ARREPENTIMIENTO = {
-        EMAIL: "unsapito.uy@gmail.com",   // correo que recibe las solicitudes
-        WEB3FORMS_KEY: ""             // access key de web3forms.com (vacía = se abre el correo del cliente)
-      };
       const formWithdrawal = $("#formWithdrawal");
       if (formWithdrawal) {
         const statusBox = $("#withdrawalStatus");
@@ -1157,7 +1283,7 @@ async function cargarCSV(url) {
   const GA4_ID = "";          // Ej: "G-XXXXXXXXXX"      (vacío = no se carga)
   const STORAGE_KEY = "unsapito_cookie_consent";
   const CONSENT_VERSION = 1;
-  const CONSENT_MAX_AGE_DAYS = 200; // pasado este tiempo se vuelve a preguntar
+  const CONSENT_MAX_AGE_DAYS = 365; // pasado este tiempo se vuelve a preguntar
   const modal = document.getElementById("cookieConsent");
   if (!modal) return;
   const dialog = modal.querySelector(".cookie-consent__dialog");
